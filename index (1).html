@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script>
+window.__tp = {err: null};
+window.addEventListener('error', function (e) { window.__tp.err = (e.message || 'erreur') + (e.lineno ? ' (ligne ' + e.lineno + ')' : ''); });
+window.addEventListener('load', function () { setTimeout(function () {
+  var a = document.getElementById('app');
+  if (a && !a.innerHTML.trim()) { a.innerHTML = '<div style="font-family:system-ui,sans-serif;padding:28px 20px;max-width:560px;margin:0 auto;color:#0d1b3d"><h2 style="margin:0 0 10px">Le fichier ne s’est pas chargé correctement</h2><p style="line-height:1.5">Causes probables : le fichier index.html est incomplet (copier-coller coupé), ou les deux lignes de clés en haut du script ont une erreur (guillemet oublié ou supprimé).</p><p style="font-size:13px;color:#b00020;word-break:break-all">Détail technique : ' + String(window.__tp.err || 'aucune erreur détectée (la fin du fichier manque sûrement)').replace(/</g, '&lt;') + '</p></div>'; }
+}, 1500); });
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1b3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tontine Pro">
+<title>TONTINE PRO</title>
+<link rel="icon" id="fav">
+<style>
+:root{--bg:#f4f6fb;--surface:#fff;--surface2:#eef2f9;--text:#0d1b3d;--muted:#66728f;--line:#e2e8f2;--brand:#0b1b3a;--brand2:#143a6b;--accent:#10b981;--accent2:#0a9a6c;--gold:#f5b942;--red:#e5484d;--org:#f59e0b;--r:18px;--shadow:0 1px 2px rgba(11,27,58,.05),0 10px 28px rgba(11,27,58,.07)}
+[data-theme=dark]{--bg:#060d1f;--surface:#0e1a36;--surface2:#142450;--text:#eaf0ff;--muted:#93a1c2;--line:#1e2e59;--shadow:none}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums}
+button{font-family:inherit;cursor:pointer}h1,h2,h3,p{margin:0}.ic{flex:none;vertical-align:middle}
+.muted{color:var(--muted)}.em{color:var(--accent2)}.red{color:var(--red)}
+.app{display:flex;min-height:100vh;min-height:100dvh}.side{display:none}.content{flex:1;min-width:0;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:20;background:var(--bg);background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--line)}
+.top .ttl{flex:1;min-width:0}.top .ttl b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.top .ttl span{font-size:12px;color:var(--muted)}
+.only-d{display:none!important}
+.ib{position:relative;width:42px;height:42px;border-radius:13px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;flex:none}
+.ib.gold{background:var(--gold);border-color:var(--gold);color:#3b2a00}.ib.open{background:var(--accent);border-color:var(--accent);color:#fff}
+.dot{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 5px}
+.admbar{display:flex;align-items:center;gap:10px;background:var(--accent);color:#fff;padding:8px 14px;font-size:13px;font-weight:700}.admbar span{flex:1}.admbar button{border:0;border-radius:9px;background:rgba(255,255,255,.22);color:#fff;font-weight:700;padding:6px 12px}
+.page{width:100%;max-width:1100px;margin:0 auto;padding:14px 14px calc(100px + env(safe-area-inset-bottom))}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;background:var(--surface);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.tabbar button{position:relative;flex:1;border:0;background:none;color:var(--muted);font-size:10.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px;padding:3px 0}
+.tabbar button i{display:grid;place-items:center;width:50px;height:30px;border-radius:15px;transition:.2s}.tabbar button.on{color:var(--text)}.tabbar button.on i{background:var(--accent);color:#fff}
+.tabbar .dot{top:-2px;right:calc(50% - 30px)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;margin-bottom:12px}
+.card h3{font-size:15px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}.card h3 small{font-size:12px;color:var(--muted);font-weight:500}
+.grid2{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.hero{border:0;color:#fff;background:radial-gradient(circle at 92% 8%,rgba(16,185,129,.35),transparent 42%),radial-gradient(circle at 8% 120%,rgba(245,185,66,.22),transparent 40%),linear-gradient(135deg,var(--brand),var(--brand2))}
+.hero .lbl{font-size:13px;opacity:.75}.hero .big{font-size:clamp(28px,8vw,40px);font-weight:800;letter-spacing:-.02em;margin:2px 0 12px}
+.hero .row3{display:flex;gap:8px}.hero .row3>div{flex:1;background:rgba(255,255,255,.11);border-radius:13px;padding:9px 10px;text-align:center}.hero .row3 small{display:block;font-size:11px;opacity:.75}.hero .row3 b{font-size:20px}
+.progress{height:10px;border-radius:6px;background:rgba(255,255,255,.18);overflow:hidden;margin:6px 0 4px}.progress i{display:block;height:100%;background:var(--accent);border-radius:6px;transition:width .5s}
+.bar{height:6px;border-radius:4px;background:var(--surface2);overflow:hidden;margin-top:9px}.bar i{display:block;height:100%;border-radius:4px;background:var(--c)}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:8px 13px;border-radius:12px;font-weight:800;font-size:12.5px;white-space:nowrap;flex:none}
+.p-red{background:var(--red);color:#fff}.p-org{background:var(--org);color:#1c1300}.p-grn{background:var(--accent);color:#fff}
+.mrow{--c:var(--red);background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:14px;padding:11px 12px;margin-bottom:9px;cursor:pointer}
+.mrow.c-org{--c:var(--org)}.mrow.c-grn{--c:var(--accent)}.mr-top{display:flex;align-items:center;gap:10px}.mr-top .t{flex:1;min-width:0}
+.mr-top .t b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mr-top .t span{font-size:12.5px;color:var(--muted)}.mr-top .t span b{display:inline;color:var(--text);font-size:13.5px}
+.gift{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;background:var(--gold);color:#3b2a00;border-radius:8px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+.mini{border:0;border-radius:11px;width:38px;height:38px;background:var(--brand);color:#fff;display:grid;place-items:center;flex:none}
+.av{--h:200;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;background:hsl(var(--h) 65% 92%);color:hsl(var(--h) 55% 30%)}
+[data-theme=dark] .av{background:hsl(var(--h) 40% 22%);color:hsl(var(--h) 75% 86%)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin:0 -14px;padding-left:14px;padding-right:14px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:38px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:13px;font-weight:700}.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+[data-theme=dark] .chip.on{background:var(--accent);border-color:var(--accent)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}.tile{padding:12px;margin:0;text-align:center}.tile .k{font-size:11.5px;color:var(--muted)}.tile .n{font-size:16px;font-weight:800;margin-top:3px;word-break:break-word}
+.calc div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.calc div:last-child{border:0;font-size:16px;font-weight:800;padding-top:12px}.calc span:first-child{color:var(--muted)}.calc div:last-child span:first-child{color:var(--text)}
+.item{display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid var(--line);width:100%;text-align:left;background:none;border-left:0;border-right:0;border-top:0;color:inherit;font-size:inherit}
+.item:last-child{border-bottom:0}.item .t{flex:1;min-width:0}.item .t b{display:block;font-size:14px}.item .t span{font-size:12px;color:var(--muted);display:block}.amt{font-weight:800;white-space:nowrap;font-size:14px;text-align:right}.amt small{display:block;font-size:11px;color:var(--muted);font-weight:500}
+.void{opacity:.55}.void .t b,.void .amt{text-decoration:line-through}
+.ico{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none}.ico.in{background:rgba(16,185,129,.14);color:var(--accent2)}.ico.out{background:rgba(229,72,77,.13);color:var(--red)}.ico.nt{background:var(--surface2);color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:15px;font-weight:700}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}.btn.dark{background:var(--brand);border-color:var(--brand);color:#fff}.btn.danger{background:var(--red);border-color:var(--red);color:#fff}.btn.ghost{background:transparent}.btn.block{width:100%}.btn.sm{min-height:40px;padding:0 13px;font-size:13.5px}.btn:disabled{opacity:.55}.btn:active{transform:scale(.985)}
+.btns2{display:grid;gap:9px;grid-template-columns:1fr 1fr}
+input,select,textarea{width:100%;min-height:50px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--text);font-size:16px;font-family:inherit;margin:6px 0 12px;outline:none}
+textarea{min-height:90px;resize:vertical}input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(16,185,129,.16)}.bad{border-color:var(--red)!important}
+label{font-size:13px;font-weight:700;display:block}.err{color:var(--red);font-size:14px;min-height:20px;margin:-4px 0 8px}.hint{font-size:12px;color:var(--muted);margin:-6px 0 12px}
+.code{letter-spacing:.4em;font-weight:800;text-align:center;font-size:22px}
+.search{position:relative}.search input{padding-left:44px;margin-bottom:10px}.search .ic{position:absolute;left:14px;top:17px;color:var(--muted)}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:3px 9px;border-radius:20px;font-weight:700;background:var(--surface2);color:var(--muted);white-space:nowrap}.badge.g{background:rgba(16,185,129,.14);color:var(--accent2)}.badge.o{background:rgba(245,158,11,.16);color:#b45309}
+.note{display:flex;gap:10px;font-size:13px;color:var(--muted);background:var(--surface2);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.empty{text-align:center;color:var(--muted);padding:24px 10px;font-size:14px}.empty .ic{display:block;margin:0 auto 8px;opacity:.7}
+.grp{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:16px 4px 8px}
+.chat{display:flex;flex-direction:column;gap:8px;padding:2px 0 8px}.bub{max-width:82%;padding:9px 12px;border-radius:16px;background:var(--surface);border:1px solid var(--line);font-size:14.5px;word-wrap:break-word;align-self:flex-start;position:relative}
+.bub.me{align-self:flex-end;background:var(--accent);border-color:var(--accent);color:#fff}.bub small{display:block;font-size:11px;opacity:.7;margin-top:2px}.bub .who{font-weight:800;font-size:12px;color:var(--accent2);display:block;margin-bottom:1px}.bub.me .who{display:none}
+.bub .x{position:absolute;top:-8px;right:-8px;width:22px;height:22px;border-radius:50%;border:0;background:var(--surface2);color:var(--muted);display:none;place-items:center;padding:0}.bub:hover .x,.bub:focus-within .x{display:grid}
+.ann{background:linear-gradient(135deg,rgba(245,185,66,.22),rgba(245,185,66,.08));border:1px solid var(--gold);border-radius:16px;padding:12px 14px}.ann b{font-size:12px;display:flex;align-items:center;gap:6px;margin-bottom:3px}
+.composer{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center;background:var(--bg);padding:8px 0}.composer input{margin:0}.composer .btn{min-height:50px;padding:0 16px}
+.sw{display:flex;align-items:center;justify-content:space-between;width:100%;padding:12px 0;border:0;background:none;color:inherit;font-size:15px}
+.sw i{width:46px;height:28px;border-radius:14px;background:var(--line);position:relative;transition:.2s}.sw i::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
+[data-theme=dark] .sw i{background:var(--accent)}[data-theme=dark] .sw i::after{left:21px}
+/* Connexion */
+.lg{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.lg-brand{background:radial-gradient(circle at 90% 0,rgba(16,185,129,.4),transparent 45%),radial-gradient(circle at 0 100%,rgba(245,185,66,.25),transparent 45%),linear-gradient(150deg,var(--brand),var(--brand2));color:#fff;padding:calc(30px + env(safe-area-inset-top)) 24px 44px}
+.lg-brand h1{font-size:25px;margin:12px 0 4px;letter-spacing:.05em}.lg-brand .tag{opacity:.82}.pts{list-style:none;padding:0;margin:22px 0 0;display:none;gap:12px}.pts li{display:flex;gap:10px;opacity:.92}.pts .ic{color:var(--accent);margin-top:2px}
+.lg-form{flex:1;padding:22px 18px calc(30px + env(safe-area-inset-bottom));margin-top:-24px;background:var(--bg);border-radius:26px 26px 0 0;position:relative}.lg-in{max-width:420px;margin:0 auto}
+.seg{display:flex;background:var(--surface2);border-radius:14px;padding:4px;margin-bottom:18px}.seg button{flex:1;border:0;background:none;border-radius:11px;padding:11px 6px;font-weight:700;font-size:13.5px;color:var(--muted)}.seg button.on{background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
+.pw{position:relative}.pw input{padding-right:52px}.eye{position:absolute;right:6px;top:7px;width:42px;height:42px;border:0;background:none;color:var(--muted);display:grid;place-items:center}
+/* Fenêtres */
+.ov{position:fixed;inset:0;z-index:60;background:rgba(6,13,31,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center;animation:fd .15s}@keyframes fd{from{opacity:0}to{opacity:1}}
+.sheet{position:relative;background:var(--bg);width:100%;max-width:540px;max-height:92vh;max-height:92dvh;overflow:auto;border-radius:24px 24px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));animation:up .25s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sheet h3{font-size:19px;margin-bottom:4px;padding-right:40px}.sheet .x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:12px;border:0;background:var(--surface2);color:var(--muted);display:grid;place-items:center}
+.ov.center{align-items:center;z-index:80;padding:20px}.dlg{background:var(--surface);border-radius:22px;padding:22px;width:100%;max-width:400px;animation:up .2s}.dlg h3{font-size:18px;margin-bottom:6px}.dlg p{color:var(--muted);margin-bottom:14px}.dlg .bt{display:flex;gap:10px}.dlg .bt .btn{flex:1}
+.toasts{position:fixed;left:0;right:0;bottom:calc(92px + env(safe-area-inset-bottom));z-index:99;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+.toast{background:var(--brand);color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;font-weight:600;max-width:90%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:up .25s}.toast.bad{background:var(--red)}
+.sk{background:linear-gradient(90deg,var(--surface2),var(--line),var(--surface2));background-size:200% 100%;animation:sh 1.3s infinite;border-radius:14px}@keyframes sh{to{background-position:-200% 0}}
+.setup{max-width:760px;margin:0 auto;padding:calc(24px + env(safe-area-inset-top)) 16px 60px}.setup h1{font-size:25px}.step{display:flex;gap:14px}.step .n{width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;display:grid;place-items:center;flex:none}.step h3{margin-bottom:6px}.step p{color:var(--muted);font-size:14px;margin-bottom:10px}
+.sqlbox{width:100%;height:150px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;min-height:0;margin:10px 0 0}.okbox{color:var(--accent2)}
+@media(min-width:600px){.page{padding-left:22px;padding-right:22px}.chips{margin:0;padding:0 0 10px}.tiles .n{font-size:19px}}
+@media(min-width:700px){.ov{align-items:center}.sheet{border-radius:24px}}
+@media(min-width:900px){
+ .side{display:flex;flex-direction:column;width:262px;position:sticky;top:0;height:100vh;height:100dvh;flex:none;background:var(--brand);color:#fff;padding:22px 14px}
+ .side .brand{display:flex;align-items:center;gap:12px;padding:4px 10px 22px}.side .brand b{letter-spacing:.06em;font-size:16px}.side .brand small{display:block;opacity:.6;font-size:11px;letter-spacing:0}
+ .side nav{display:grid;gap:4px}.side nav button{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:13px;border:0;background:none;color:rgba(255,255,255,.72);font-size:15px;font-weight:600;text-align:left}
+ .side nav button:hover{background:rgba(255,255,255,.07)}.side nav button.on{background:rgba(16,185,129,.18);color:#fff}.side nav button.on .ic{color:var(--accent)}.side nav .dot{position:static;margin-left:auto}
+ .side .me{margin-top:auto;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);border-radius:16px;padding:12px}.side .me .t{min-width:0;flex:1}.side .me b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.side .me span{font-size:12px;opacity:.65}
+ .tabbar,.only-m{display:none!important}.only-d{display:block!important}.top{padding:16px 32px}.top .ttl b{font-size:22px}.page{padding:22px 32px 40px}.toasts{bottom:28px}.composer{bottom:0}
+ .grid2{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}.tiles .n{font-size:18px}
+ .lg{flex-direction:row}.lg-brand{flex:1.1;display:flex;align-items:center;padding:60px}.lg-brand .in{max-width:440px;margin:0 auto}.lg-brand h1{font-size:34px}.pts{display:grid}.lg-form{flex:1;display:flex;align-items:center;margin:0;border-radius:0}.lg-in{width:100%}
+}
+@media(max-width:380px){.pill{padding:7px 10px;font-size:11.5px}.tiles .n{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toasts" id="toasts"></div>
+<script type="text/plain" id="sqlsrc">
+-- ============================================================
+-- TONTINE PRO v2 : base de données complète (à exécuter UNE fois)
+-- ============================================================
+create schema if not exists extensions;
+create extension if not exists pgcrypto with schema extensions;
+
+-- ---------- Tables ----------
+create table public.tontines (
+  id           uuid primary key default gen_random_uuid(),
+  name         text not null check (length(trim(name)) between 2 and 80),
+  currency     text not null default 'XOF',
+  contribution bigint not null check (contribution > 0),
+  period       text not null default 'monthly' check (period in ('weekly', 'monthly')),
+  created_at   timestamptz not null default now()
+);
+
+-- Secret inaccessible aux membres (aucun droit d'accès depuis l'application)
+create table public.tontine_secrets (
+  tontine_id uuid primary key references public.tontines(id),
+  code_hash  text not null
+);
+
+create table public.members (
+  id          uuid primary key default gen_random_uuid(),
+  tontine_id  uuid not null references public.tontines(id),
+  user_id     uuid references auth.users(id) on delete set null,
+  full_name   text not null check (length(trim(full_name)) >= 2),
+  role        text not null default 'member' check (role in ('admin', 'member')),
+  status      text not null default 'active' check (status in ('active', 'removed')),
+  joined_at   timestamptz,
+  removed_at  timestamptz,
+  created_at  timestamptz not null default now()
+);
+create unique index members_user_once on public.members (tontine_id, user_id) where user_id is not null;
+create index on public.members (user_id);
+create index on public.members (tontine_id);
+
+-- Données sensibles : visibles uniquement par l'administrateur déverrouillé (et par soi-même)
+create table public.member_private (
+  member_id   uuid primary key references public.members(id),
+  tontine_id  uuid not null references public.tontines(id),
+  phone       text not null check (phone ~ '^\+[1-9][0-9]{7,14}$'),
+  invite_code text unique
+);
+
+create table public.rounds (
+  id             uuid primary key default gen_random_uuid(),
+  tontine_id     uuid not null references public.tontines(id),
+  number         int not null,
+  beneficiary_id uuid references public.members(id),
+  contribution   bigint not null check (contribution > 0),
+  due_date       date,
+  status         text not null default 'open' check (status in ('open', 'closed')),
+  opened_at      timestamptz not null default now(),
+  closed_at      timestamptz,
+  unique (tontine_id, number)
+);
+create unique index one_open_round on public.rounds (tontine_id) where status = 'open';
+
+create table public.entries (
+  id          uuid primary key default gen_random_uuid(),
+  tontine_id  uuid not null references public.tontines(id),
+  round_id    uuid references public.rounds(id),
+  member_id   uuid references public.members(id),
+  kind        text not null check (kind in ('payment', 'expense', 'payout')),
+  amount      bigint not null check (amount > 0),
+  method      text check (method in ('especes', 'mobile_money', 'virement', 'autre')),
+  note        text,
+  created_by  uuid not null references public.members(id),
+  created_at  timestamptz not null default now(),
+  voided_at   timestamptz,
+  voided_by   uuid references public.members(id),
+  void_reason text,
+  check (kind = 'expense' or (round_id is not null and member_id is not null)),
+  check (kind <> 'expense' or (note is not null and length(trim(note)) > 0)),
+  check ((voided_at is null and voided_by is null and void_reason is null)
+      or (voided_at is not null and voided_by is not null and void_reason is not null))
+);
+create index on public.entries (tontine_id, created_at desc);
+create index on public.entries (round_id, member_id);
+
+create table public.messages (
+  id         uuid primary key default gen_random_uuid(),
+  tontine_id uuid not null references public.tontines(id),
+  member_id  uuid not null references public.members(id),
+  kind       text not null default 'chat' check (kind in ('chat', 'announcement')),
+  body       text not null check (length(trim(body)) between 1 and 1000),
+  created_at timestamptz not null default now(),
+  deleted_at timestamptz
+);
+create index on public.messages (tontine_id, created_at desc);
+
+create table public.audit_log (
+  id         bigint generated always as identity primary key,
+  tontine_id uuid not null references public.tontines(id),
+  actor_id   uuid references public.members(id),
+  action     text not null,
+  summary    text not null,
+  details    jsonb not null default '{}',
+  created_at timestamptz not null default now()
+);
+create index on public.audit_log (tontine_id, created_at desc);
+
+-- Sécurité du code administrateur
+create table public.admin_sessions (
+  tontine_id uuid not null references public.tontines(id),
+  user_id    uuid not null,
+  expires_at timestamptz not null,
+  primary key (tontine_id, user_id)
+);
+create table public.admin_attempts (
+  tontine_id   uuid not null references public.tontines(id),
+  user_id      uuid not null,
+  failures     int not null default 0,
+  locked_until timestamptz,
+  primary key (tontine_id, user_id)
+);
+create table public.claim_attempts (
+  user_id      uuid primary key,
+  failures     int not null default 0,
+  locked_until timestamptz
+);
+
+-- ---------- Outils internes ----------
+create or replace function public._fmt(n bigint) returns text language sql immutable as $$
+  select replace(to_char(n, 'FM999,999,999,999,999'), ',', ' ');
+$$;
+
+create or replace function public._digits(p text) returns text language sql immutable as $$
+  select regexp_replace(coalesce(p, ''), '\D', '', 'g');
+$$;
+
+create or replace function public.is_member(t uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists (select 1 from public.members where tontine_id = t and user_id = auth.uid() and status = 'active');
+$$;
+
+create or replace function public.is_admin(t uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists (select 1 from public.members where tontine_id = t and user_id = auth.uid()
+                 and status = 'active' and role = 'admin');
+$$;
+
+create or replace function public.admin_unlocked(t uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select public.is_admin(t) and exists (select 1 from public.admin_sessions
+                 where tontine_id = t and user_id = auth.uid() and expires_at > now());
+$$;
+
+create or replace function public.balance_of(t uuid) returns bigint
+language sql stable security definer set search_path = public as $$
+  select coalesce(sum(case when kind = 'payment' then amount else -amount end), 0)::bigint
+  from public.entries where tontine_id = t and voided_at is null;
+$$;
+
+create or replace function public._audit(t uuid, actor uuid, act text, summ text, det jsonb default '{}')
+returns void language sql security definer set search_path = public as $$
+  insert into public.audit_log (tontine_id, actor_id, action, summary, details) values (t, actor, act, summ, det);
+$$;
+
+-- Vérifie que l'appelant est l'administrateur ET que le mode est déverrouillé (prolonge la session)
+create or replace function public._require_unlocked(t uuid) returns uuid
+language plpgsql security definer set search_path = public as $$
+declare v uuid;
+begin
+  if auth.uid() is null then raise exception 'Connexion requise'; end if;
+  select id into v from public.members
+    where tontine_id = t and user_id = auth.uid() and role = 'admin' and status = 'active';
+  if v is null then raise exception 'Action réservée à l''administrateur'; end if;
+  update public.admin_sessions set expires_at = now() + interval '15 minutes'
+    where tontine_id = t and user_id = auth.uid() and expires_at > now();
+  if not found then raise exception 'Mode administrateur verrouillé : saisis le code'; end if;
+  return v;
+end $$;
+
+-- Vérifie le code avec limitation des essais. Renvoie un résultat (sans exception, pour que les échecs soient comptés)
+create or replace function public._verify_code(t uuid, code text) returns jsonb
+language plpgsql security definer set search_path = public, extensions as $$
+declare a public.admin_attempts; h text; f int; mins int;
+begin
+  select code_hash into h from public.tontine_secrets where tontine_id = t;
+  select * into a from public.admin_attempts where tontine_id = t and user_id = auth.uid();
+  if found and a.locked_until is not null and a.locked_until > now() then
+    mins := ceil(extract(epoch from (a.locked_until - now())) / 60)::int;
+    return jsonb_build_object('ok', false, 'locked', true, 'error', 'Trop d''essais. Réessaie dans ' || mins || ' min.');
+  end if;
+  if crypt(coalesce(code, ''), h) = h then
+    delete from public.admin_attempts where tontine_id = t and user_id = auth.uid();
+    return jsonb_build_object('ok', true);
+  end if;
+  f := coalesce(a.failures, 0) + 1;
+  if f >= 5 then
+    insert into public.admin_attempts (tontine_id, user_id, failures, locked_until)
+      values (t, auth.uid(), 0, now() + interval '15 minutes')
+      on conflict (tontine_id, user_id) do update set failures = 0, locked_until = now() + interval '15 minutes';
+    perform public._audit(t, null, 'admin.locked', 'Code administrateur incorrect 5 fois : accès bloqué 15 minutes');
+    return jsonb_build_object('ok', false, 'locked', true, 'error', 'Trop d''essais. Accès bloqué pendant 15 minutes.');
+  end if;
+  insert into public.admin_attempts (tontine_id, user_id, failures, locked_until)
+    values (t, auth.uid(), f, null)
+    on conflict (tontine_id, user_id) do update set failures = f, locked_until = null;
+  return jsonb_build_object('ok', false, 'locked', false, 'error', 'Code incorrect. Il te reste ' || (5 - f) || ' essai' || case when 5 - f > 1 then 's' else '' end || '.');
+end $$;
+
+-- ---------- Intégrité des opérations financières ----------
+create or replace function public.forbid_modification() returns trigger language plpgsql as $$
+begin
+  raise exception 'Opération interdite : cet historique est non modifiable' using errcode = 'P0001';
+end $$;
+
+create or replace function public.entries_guard() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare v_bal bigint; v_round public.rounds;
+begin
+  perform 1 from public.tontines where id = new.tontine_id for update;
+  if tg_op = 'INSERT' then
+    if new.voided_at is not null then raise exception 'Une nouvelle opération ne peut pas être annulée'; end if;
+    if new.round_id is not null then
+      select * into v_round from public.rounds where id = new.round_id;
+      if v_round.tontine_id is distinct from new.tontine_id then raise exception 'Tour invalide'; end if;
+      if new.kind = 'payment' and v_round.status <> 'open' then raise exception 'Ce tour est clôturé'; end if;
+    end if;
+    if new.member_id is not null and not exists
+       (select 1 from public.members where id = new.member_id and tontine_id = new.tontine_id) then
+      raise exception 'Membre invalide';
+    end if;
+    if new.kind in ('expense', 'payout') then
+      v_bal := public.balance_of(new.tontine_id);
+      if v_bal < new.amount then
+        raise exception 'Solde insuffisant : % FCFA en caisse', public._fmt(v_bal);
+      end if;
+    end if;
+    return new;
+  end if;
+  -- UPDATE : seule l'annulation est permise
+  if old.voided_at is not null then raise exception 'Cette opération est déjà annulée'; end if;
+  if new.voided_at is null or new.id <> old.id or new.tontine_id <> old.tontine_id
+     or new.round_id is distinct from old.round_id or new.member_id is distinct from old.member_id
+     or new.kind <> old.kind or new.amount <> old.amount or new.method is distinct from old.method
+     or new.note is distinct from old.note or new.created_by <> old.created_by or new.created_at <> old.created_at then
+    raise exception 'Une opération ne peut qu''être annulée, jamais modifiée';
+  end if;
+  if old.kind = 'payment' and public.balance_of(new.tontine_id) - old.amount < 0 then
+    raise exception 'Annulation impossible : le solde deviendrait négatif';
+  end if;
+  return new;
+end $$;
+create trigger entries_guard_t before insert or update on public.entries
+  for each row execute function public.entries_guard();
+create trigger entries_no_delete before delete on public.entries
+  for each row execute function public.forbid_modification();
+create trigger entries_no_truncate before truncate on public.entries
+  for each statement execute function public.forbid_modification();
+create trigger audit_no_change before update or delete on public.audit_log
+  for each row execute function public.forbid_modification();
+create trigger audit_no_truncate before truncate on public.audit_log
+  for each statement execute function public.forbid_modification();
+
+-- ---------- Création et accès ----------
+create or replace function public.create_tontine(
+  p_name text, p_contribution bigint, p_period text, p_admin_name text, p_phone text, p_code text)
+returns uuid language plpgsql security definer set search_path = public, extensions as $$
+declare v_t uuid; v_m uuid; v_due date;
+begin
+  if auth.uid() is null then raise exception 'Connexion requise'; end if;
+  if p_name is null or length(trim(p_name)) < 2 then raise exception 'Nom de tontine invalide'; end if;
+  if p_contribution is null or p_contribution <= 0 then raise exception 'Le montant de la cotisation doit être supérieur à zéro'; end if;
+  if p_period not in ('weekly', 'monthly') then raise exception 'Périodicité invalide'; end if;
+  if p_admin_name is null or length(trim(p_admin_name)) < 2 then raise exception 'Ton nom est obligatoire'; end if;
+  if p_phone !~ '^\+[1-9][0-9]{7,14}$' then raise exception 'Numéro de téléphone invalide'; end if;
+  if p_code !~ '^[0-9]{5,8}$' then raise exception 'Le code administrateur doit contenir 5 à 8 chiffres'; end if;
+  if (select count(*) from public.members where user_id = auth.uid() and role = 'admin') >= 5 then
+    raise exception 'Limite de 5 tontines par administrateur atteinte';
+  end if;
+  insert into public.tontines (name, contribution, period)
+    values (trim(p_name), p_contribution, p_period) returning id into v_t;
+  insert into public.tontine_secrets (tontine_id, code_hash) values (v_t, crypt(p_code, gen_salt('bf', 8)));
+  insert into public.members (tontine_id, user_id, full_name, role, status, joined_at)
+    values (v_t, auth.uid(), trim(p_admin_name), 'admin', 'active', now()) returning id into v_m;
+  insert into public.member_private (member_id, tontine_id, phone) values (v_m, v_t, p_phone);
+  v_due := case when p_period = 'weekly' then current_date + 6
+                else (date_trunc('month', current_date) + interval '1 month - 1 day')::date end;
+  insert into public.rounds (tontine_id, number, contribution, due_date) values (v_t, 1, p_contribution, v_due);
+  perform public._audit(v_t, v_m, 'tontine.created', 'Tontine « ' || trim(p_name) || ' » créée — Tour n° 1 ouvert');
+  return v_t;
+end $$;
+
+create or replace function public.claim_invite(p_code text, p_phone text) returns jsonb
+language plpgsql security definer set search_path = public, extensions as $$
+declare a public.claim_attempts; v_m public.members; v_ph text; f int;
+begin
+  if auth.uid() is null then raise exception 'Connexion requise'; end if;
+  select * into a from public.claim_attempts where user_id = auth.uid();
+  if found and a.locked_until is not null and a.locked_until > now() then
+    return jsonb_build_object('ok', false, 'error', 'Trop d''essais. Réessaie dans quelques minutes.');
+  end if;
+  select m.* into v_m from public.members m join public.member_private p on p.member_id = m.id
+    where p.invite_code = upper(trim(coalesce(p_code, ''))) and m.status = 'active' and m.user_id is null;
+  if found then
+    select phone into v_ph from public.member_private where member_id = v_m.id;
+    if public._digits(v_ph) = public._digits(p_phone) then
+      update public.members set user_id = auth.uid(), joined_at = now() where id = v_m.id;
+      update public.member_private set invite_code = null where member_id = v_m.id;
+      delete from public.claim_attempts where user_id = auth.uid();
+      perform public._audit(v_m.tontine_id, v_m.id, 'member.joined', v_m.full_name || ' a rejoint la tontine');
+      return jsonb_build_object('ok', true, 'tontine_id', v_m.tontine_id);
+    end if;
+  end if;
+  f := coalesce(a.failures, 0) + 1;
+  insert into public.claim_attempts (user_id, failures, locked_until)
+    values (auth.uid(), case when f >= 10 then 0 else f end, case when f >= 10 then now() + interval '30 minutes' end)
+    on conflict (user_id) do update set failures = excluded.failures, locked_until = excluded.locked_until;
+  return jsonb_build_object('ok', false, 'error', 'Code d''invitation ou numéro incorrect.');
+end $$;
+
+-- ---------- Mode administrateur (code) ----------
+create or replace function public.unlock_admin(p_tontine uuid, p_code text) returns jsonb
+language plpgsql security definer set search_path = public, extensions as $$
+declare v_m uuid; v jsonb; v_exp timestamptz;
+begin
+  if auth.uid() is null then raise exception 'Connexion requise'; end if;
+  select id into v_m from public.members where tontine_id = p_tontine and user_id = auth.uid() and role = 'admin' and status = 'active';
+  if v_m is null then raise exception 'Accès réservé à l''administrateur'; end if;
+  v := public._verify_code(p_tontine, p_code);
+  if not (v->>'ok')::boolean then return v; end if;
+  v_exp := now() + interval '15 minutes';
+  insert into public.admin_sessions (tontine_id, user_id, expires_at) values (p_tontine, auth.uid(), v_exp)
+    on conflict (tontine_id, user_id) do update set expires_at = v_exp;
+  perform public._audit(p_tontine, v_m, 'admin.unlocked', 'Mode administrateur activé');
+  return jsonb_build_object('ok', true, 'expires_at', v_exp);
+end $$;
+
+create or replace function public.lock_admin(p_tontine uuid) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  delete from public.admin_sessions where tontine_id = p_tontine and user_id = auth.uid();
+end $$;
+
+create or replace function public.admin_status(p_tontine uuid) returns timestamptz
+language sql stable security definer set search_path = public as $$
+  select expires_at from public.admin_sessions
+  where tontine_id = p_tontine and user_id = auth.uid() and expires_at > now() and public.is_admin(p_tontine);
+$$;
+
+create or replace function public.change_admin_code(p_tontine uuid, p_old text, p_new text) returns jsonb
+language plpgsql security definer set search_path = public, extensions as $$
+declare v_m uuid; v jsonb;
+begin
+  select id into v_m from public.members where tontine_id = p_tontine and user_id = auth.uid() and role = 'admin' and status = 'active';
+  if v_m is null then raise exception 'Accès réservé à l''administrateur'; end if;
+  if p_new !~ '^[0-9]{5,8}$' then raise exception 'Le nouveau code doit contenir 5 à 8 chiffres'; end if;
+  v := public._verify_code(p_tontine, p_old);
+  if not (v->>'ok')::boolean then return v; end if;
+  update public.tontine_secrets set code_hash = crypt(p_new, gen_salt('bf', 8)) where tontine_id = p_tontine;
+  perform public._audit(p_tontine, v_m, 'admin.code_changed', 'Code administrateur modifié');
+  return jsonb_build_object('ok', true);
+end $$;
+
+-- ---------- Membres ----------
+create or replace function public.add_member(p_tontine uuid, p_name text, p_phone text) returns jsonb
+language plpgsql security definer set search_path = public, extensions as $$
+declare adm uuid; v_id uuid; v_code text; v_alpha text := 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; v_b bytea; i int;
+begin
+  adm := public._require_unlocked(p_tontine);
+  if p_name is null or length(trim(p_name)) < 2 then raise exception 'Saisis le nom complet'; end if;
+  if p_phone !~ '^\+[1-9][0-9]{7,14}$' then raise exception 'Numéro de téléphone invalide'; end if;
+  if exists (select 1 from public.members m join public.member_private p on p.member_id = m.id
+             where m.tontine_id = p_tontine and m.status = 'active' and p.phone = p_phone) then
+    raise exception 'Ce numéro est déjà dans la tontine';
+  end if;
+  loop
+    v_b := gen_random_bytes(8); v_code := '';
+    for i in 0..7 loop v_code := v_code || substr(v_alpha, (get_byte(v_b, i) % 32) + 1, 1); end loop;
+    exit when not exists (select 1 from public.member_private where invite_code = v_code);
+  end loop;
+  insert into public.members (tontine_id, full_name) values (p_tontine, trim(p_name)) returning id into v_id;
+  insert into public.member_private (member_id, tontine_id, phone, invite_code) values (v_id, p_tontine, p_phone, v_code);
+  perform public._audit(p_tontine, adm, 'member.added', trim(p_name) || ' ajouté(e) à la tontine');
+  return jsonb_build_object('member_id', v_id, 'invite_code', v_code);
+end $$;
+
+create or replace function public.remove_member(p_member uuid, p_reason text) returns void
+language plpgsql security definer set search_path = public as $$
+declare adm uuid; m public.members;
+begin
+  select * into m from public.members where id = p_member;
+  if not found then raise exception 'Membre introuvable'; end if;
+  adm := public._require_unlocked(m.tontine_id);
+  if m.role <> 'member' then raise exception 'L''administrateur ne peut pas être retiré'; end if;
+  if m.status <> 'active' then raise exception 'Ce membre est déjà retiré'; end if;
+  if p_reason is null or length(trim(p_reason)) < 3 then raise exception 'Indique le motif du retrait'; end if;
+  update public.members set status = 'removed', removed_at = now() where id = p_member;
+  update public.member_private set invite_code = null where member_id = p_member;
+  perform public._audit(m.tontine_id, adm, 'member.removed', m.full_name || ' retiré(e) de la tontine — ' || trim(p_reason));
+end $$;
+
+-- ---------- Argent ----------
+create or replace function public.record_payment(
+  p_round uuid, p_member uuid, p_amount bigint, p_method text default 'especes', p_note text default null)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare r public.rounds; adm uuid; m public.members; v_id uuid; v_paid bigint;
+begin
+  select * into r from public.rounds where id = p_round;
+  if not found then raise exception 'Tour introuvable'; end if;
+  adm := public._require_unlocked(r.tontine_id);
+  if r.status <> 'open' then raise exception 'Ce tour est clôturé'; end if;
+  select * into m from public.members where id = p_member and tontine_id = r.tontine_id and status = 'active';
+  if not found then raise exception 'Membre introuvable ou retiré'; end if;
+  if p_amount is null or p_amount <= 0 then raise exception 'Le montant doit être supérieur à zéro'; end if;
+  if p_method not in ('especes', 'mobile_money', 'virement', 'autre') then raise exception 'Mode de paiement invalide'; end if;
+  insert into public.entries (tontine_id, round_id, member_id, kind, amount, method, note, created_by)
+    values (r.tontine_id, p_round, p_member, 'payment', p_amount, p_method, nullif(trim(p_note), ''), adm)
+    returning id into v_id;
+  select coalesce(sum(amount), 0) into v_paid from public.entries
+    where round_id = p_round and member_id = p_member and kind = 'payment' and voided_at is null;
+  perform public._audit(r.tontine_id, adm, 'payment.added',
+    m.full_name || ' a versé ' || public._fmt(p_amount) || ' FCFA (Tour ' || r.number || ') — ' ||
+    case when v_paid >= r.contribution then 'Validé ✓' else public._fmt(v_paid) || ' / ' || public._fmt(r.contribution) end);
+  return jsonb_build_object('id', v_id, 'paid', v_paid, 'target', r.contribution, 'validated', v_paid >= r.contribution);
+end $$;
+
+create or replace function public.record_expense(
+  p_tontine uuid, p_kind text, p_amount bigint, p_label text,
+  p_round uuid default null, p_member uuid default null)
+returns uuid language plpgsql security definer set search_path = public as $$
+declare adm uuid; v_id uuid; m public.members; r public.rounds;
+begin
+  adm := public._require_unlocked(p_tontine);
+  if p_kind not in ('expense', 'payout') then raise exception 'Type invalide'; end if;
+  if p_amount is null or p_amount <= 0 then raise exception 'Le montant doit être supérieur à zéro'; end if;
+  if p_label is null or length(trim(p_label)) < 2 then raise exception 'Indique le motif'; end if;
+  if p_kind = 'payout' then
+    select * into r from public.rounds where id = p_round and tontine_id = p_tontine;
+    if not found then raise exception 'Tour introuvable'; end if;
+    select * into m from public.members where id = p_member and tontine_id = p_tontine;
+    if not found then raise exception 'Bénéficiaire introuvable'; end if;
+  end if;
+  insert into public.entries (tontine_id, round_id, member_id, kind, amount, note, created_by)
+    values (p_tontine, p_round, p_member, p_kind, p_amount, trim(p_label), adm) returning id into v_id;
+  perform public._audit(p_tontine, adm, p_kind || '.added',
+    case when p_kind = 'payout' then 'Versement de ' || public._fmt(p_amount) || ' FCFA à ' || m.full_name || ' (Tour ' || r.number || ')'
+         else 'Dépense de ' || public._fmt(p_amount) || ' FCFA — ' || trim(p_label) end);
+  return v_id;
+end $$;
+
+create or replace function public.void_entry(p_entry uuid, p_reason text) returns void
+language plpgsql security definer set search_path = public as $$
+declare e public.entries; adm uuid; who text;
+begin
+  select * into e from public.entries where id = p_entry;
+  if not found then raise exception 'Opération introuvable'; end if;
+  adm := public._require_unlocked(e.tontine_id);
+  if p_reason is null or length(trim(p_reason)) < 3 then raise exception 'Le motif de l''annulation est obligatoire'; end if;
+  update public.entries set voided_at = now(), voided_by = adm, void_reason = trim(p_reason) where id = p_entry;
+  select full_name into who from public.members where id = e.member_id;
+  perform public._audit(e.tontine_id, adm, 'entry.voided',
+    'Annulation : ' || case e.kind when 'payment' then 'paiement' when 'payout' then 'versement' else 'dépense' end ||
+    ' de ' || public._fmt(e.amount) || ' FCFA' || coalesce(' (' || who || ')', '') || ' — ' || trim(p_reason));
+end $$;
+
+-- ---------- Tours et réglages ----------
+create or replace function public.new_round(p_tontine uuid, p_beneficiary uuid default null, p_due date default null)
+returns uuid language plpgsql security definer set search_path = public as $$
+declare adm uuid; t public.tontines; n int; v_due date; v_id uuid; m public.members;
+begin
+  adm := public._require_unlocked(p_tontine);
+  select * into t from public.tontines where id = p_tontine for update;
+  if p_beneficiary is not null then
+    select * into m from public.members where id = p_beneficiary and tontine_id = p_tontine and status = 'active';
+    if not found then raise exception 'Bénéficiaire introuvable ou retiré'; end if;
+  end if;
+  update public.rounds set status = 'closed', closed_at = now() where tontine_id = p_tontine and status = 'open';
+  select coalesce(max(number), 0) + 1 into n from public.rounds where tontine_id = p_tontine;
+  v_due := coalesce(p_due, case when t.period = 'weekly' then current_date + 6
+                                else (date_trunc('month', current_date) + interval '1 month - 1 day')::date end);
+  insert into public.rounds (tontine_id, number, beneficiary_id, contribution, due_date)
+    values (p_tontine, n, p_beneficiary, t.contribution, v_due) returning id into v_id;
+  perform public._audit(p_tontine, adm, 'round.opened',
+    'Tour n° ' || n || ' ouvert' || coalesce(' — bénéficiaire : ' || m.full_name, '') || ' — ' || public._fmt(t.contribution) || ' FCFA par membre');
+  return v_id;
+end $$;
+
+create or replace function public.set_beneficiary(p_round uuid, p_beneficiary uuid) returns void
+language plpgsql security definer set search_path = public as $$
+declare r public.rounds; adm uuid; m public.members;
+begin
+  select * into r from public.rounds where id = p_round;
+  if not found then raise exception 'Tour introuvable'; end if;
+  adm := public._require_unlocked(r.tontine_id);
+  select * into m from public.members where id = p_beneficiary and tontine_id = r.tontine_id and status = 'active';
+  if not found then raise exception 'Bénéficiaire introuvable ou retiré'; end if;
+  update public.rounds set beneficiary_id = p_beneficiary where id = p_round;
+  perform public._audit(r.tontine_id, adm, 'round.beneficiary', 'Bénéficiaire du tour n° ' || r.number || ' : ' || m.full_name);
+end $$;
+
+create or replace function public.update_settings(p_tontine uuid, p_name text, p_contribution bigint, p_period text)
+returns void language plpgsql security definer set search_path = public as $$
+declare adm uuid;
+begin
+  adm := public._require_unlocked(p_tontine);
+  if p_name is null or length(trim(p_name)) < 2 then raise exception 'Nom invalide'; end if;
+  if p_contribution is null or p_contribution <= 0 then raise exception 'Montant invalide'; end if;
+  if p_period not in ('weekly', 'monthly') then raise exception 'Périodicité invalide'; end if;
+  update public.tontines set name = trim(p_name), contribution = p_contribution, period = p_period where id = p_tontine;
+  perform public._audit(p_tontine, adm, 'settings.updated',
+    'Réglages modifiés : cotisation ' || public._fmt(p_contribution) || ' FCFA (appliquée aux prochains tours)');
+end $$;
+
+-- ---------- Communauté ----------
+create or replace function public.send_message(p_tontine uuid, p_body text) returns uuid
+language plpgsql security definer set search_path = public as $$
+declare v_m uuid; v_id uuid;
+begin
+  select id into v_m from public.members where tontine_id = p_tontine and user_id = auth.uid() and status = 'active';
+  if v_m is null then raise exception 'Réservé aux membres'; end if;
+  if p_body is null or length(trim(p_body)) < 1 then raise exception 'Message vide'; end if;
+  if (select count(*) from public.messages where member_id = v_m and created_at > now() - interval '1 minute') >= 15 then
+    raise exception 'Doucement : trop de messages en peu de temps';
+  end if;
+  insert into public.messages (tontine_id, member_id, body) values (p_tontine, v_m, left(trim(p_body), 1000)) returning id into v_id;
+  return v_id;
+end $$;
+
+create or replace function public.post_announcement(p_tontine uuid, p_body text) returns uuid
+language plpgsql security definer set search_path = public as $$
+declare adm uuid; v_id uuid;
+begin
+  adm := public._require_unlocked(p_tontine);
+  if p_body is null or length(trim(p_body)) < 1 then raise exception 'Annonce vide'; end if;
+  insert into public.messages (tontine_id, member_id, kind, body) values (p_tontine, adm, 'announcement', left(trim(p_body), 1000)) returning id into v_id;
+  return v_id;
+end $$;
+
+create or replace function public.delete_message(p_message uuid) returns void
+language plpgsql security definer set search_path = public as $$
+declare m public.messages; mine boolean;
+begin
+  select * into m from public.messages where id = p_message;
+  if not found then raise exception 'Message introuvable'; end if;
+  select exists (select 1 from public.members where id = m.member_id and user_id = auth.uid()) into mine;
+  if not mine then perform public._require_unlocked(m.tontine_id); end if;
+  update public.messages set deleted_at = now() where id = p_message;
+end $$;
+
+-- ---------- Droits d'accès ----------
+revoke all on all tables in schema public from anon, authenticated;
+revoke all on all sequences in schema public from anon, authenticated;
+revoke all on all functions in schema public from public, anon, authenticated;
+
+grant select on public.tontines, public.members, public.member_private, public.rounds,
+  public.entries, public.messages, public.audit_log to authenticated;
+
+grant execute on function public.is_member(uuid), public.is_admin(uuid), public.admin_unlocked(uuid),
+  public.create_tontine(text, bigint, text, text, text, text), public.claim_invite(text, text),
+  public.unlock_admin(uuid, text), public.lock_admin(uuid), public.admin_status(uuid),
+  public.change_admin_code(uuid, text, text), public.add_member(uuid, text, text),
+  public.remove_member(uuid, text), public.record_payment(uuid, uuid, bigint, text, text),
+  public.record_expense(uuid, text, bigint, text, uuid, uuid), public.void_entry(uuid, text),
+  public.new_round(uuid, uuid, date), public.set_beneficiary(uuid, uuid),
+  public.update_settings(uuid, text, bigint, text), public.send_message(uuid, text),
+  public.post_announcement(uuid, text), public.delete_message(uuid) to authenticated;
+
+-- Vérification d'installation (utilisée par la page d'installation de l'application)
+create or replace function public.tp_ping() returns text language sql stable as $$ select 'tontine-pro-v2'::text $$;
+grant execute on function public.tp_ping() to anon, authenticated;
+
+-- ---------- Sécurité par ligne (RLS) ----------
+alter table public.tontines       enable row level security;
+alter table public.tontine_secrets enable row level security;
+alter table public.members        enable row level security;
+alter table public.member_private enable row level security;
+alter table public.rounds         enable row level security;
+alter table public.entries        enable row level security;
+alter table public.messages       enable row level security;
+alter table public.audit_log      enable row level security;
+alter table public.admin_sessions enable row level security;
+alter table public.admin_attempts enable row level security;
+alter table public.claim_attempts enable row level security;
+
+create policy tontines_read on public.tontines for select to authenticated using (public.is_member(id));
+create policy members_read  on public.members  for select to authenticated using (public.is_member(tontine_id));
+create policy rounds_read   on public.rounds   for select to authenticated using (public.is_member(tontine_id));
+create policy entries_read  on public.entries  for select to authenticated using (public.is_member(tontine_id));
+create policy messages_read on public.messages for select to authenticated using (public.is_member(tontine_id));
+create policy audit_read    on public.audit_log for select to authenticated using (public.is_member(tontine_id));
+create policy private_read  on public.member_private for select to authenticated
+  using (public.admin_unlocked(tontine_id)
+         or exists (select 1 from public.members m where m.id = member_id and m.user_id = auth.uid()));
+
+-- Mise à jour en direct pour tous les membres
+do $$ begin
+  if exists (select 1 from pg_publication where pubname = 'supabase_realtime') then
+    alter publication supabase_realtime add table public.entries, public.messages, public.members, public.rounds, public.audit_log;
+  end if;
+end $$;
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// ============ CONFIGURATION (à remplacer) ============
+const SUPABASE_URL = "COLLE_ICI_TON_PROJECT_URL";
+const SUPABASE_ANON_KEY = "COLLE_ICI_TA_CLE_ANON_PUBLIQUE"; // jamais la clé service_role
+// =====================================================
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fcfa = n => Number(n || 0).toLocaleString('fr-FR') + ' FCFA';
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const fdate = s => s ? new Date(s).toLocaleDateString('fr-FR', {day:'numeric', month:'short'}) : '';
+const fdt = s => s ? new Date(s).toLocaleString('fr-FR', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}) : '';
+const ftime = s => new Date(s).toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'});
+const initials = n => (n || '?').split(' ').filter(Boolean).map(w => w[0]).slice(0,2).join('').toUpperCase();
+const hue = n => { let h = 0; for (const c of String(n || '')) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
+const avatar = (n, s = 40) => `<div class="av" style="--h:${hue(n)};width:${s}px;height:${s}px;font-size:${Math.round(s/3)}px">${esc(initials(n))}</div>`;
+const fmtPhone = p => { const m = /^\+225(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})$/.exec(p || ''); return m ? `+225 ${m[1]} ${m[2]} ${m[3]} ${m[4]} ${m[5]}` : (p || ''); };
+const ICONS = {
+ list:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/>', wallet:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1.2"/>',
+ chat:'<path d="M4 20l1.4-4.2A8 8 0 1 1 8.2 18.6z"/>', users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18 14.3c2.2.6 3.5 2.4 3.5 5.7"/>', user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>',
+ lock:'<rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', unlock:'<rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 7.4-2"/>', plus:'<path d="M12 5v14M5 12h14"/>', x:'<path d="M6 6l12 12M18 6 6 18"/>',
+ refresh:'<path d="M20 11a8 8 0 0 0-14.5-4M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.5 4M20 20v-4h-4"/>', search:'<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>', check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+ gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8h14v-8M8 8a2.5 2.5 0 1 1 4-2c0 1-4 2-4 2zm8 0a2.5 2.5 0 1 0-4-2c0 1 4 2 4 2z"/>', up:'<path d="M12 19V5M6 11l6-6 6 6"/>', down:'<path d="M12 5v14M6 13l6 6 6-6"/>',
+ send:'<path d="m4 12 16-8-6 16-3-7z"/>', trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>', eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', eyeoff:'<path d="M3 3l18 18"/><path d="M10.6 6.1A10 10 0 0 1 12 6c6.4 0 10 6 10 6a17 17 0 0 1-3.2 3.9M6.6 7.6A17 17 0 0 0 2 12s3.6 7 10 7a9.8 9.8 0 0 0 4-.9"/>',
+ out:'<path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="m15 8 4 4-4 4M19 12H9"/>', moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>', download:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>', megaphone:'<path d="M4 10v4h3l8 4V6L7 10zM18 9a4 4 0 0 1 0 6"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', inbox:'<path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/>', cog:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>', share:'<path d="M12 4v11M8 8l4-4 4 4M5 14v6h14v-6"/>'
+};
+const ic = (n, s = 20) => `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n] || ''}</svg>`;
+const logo = (s = 44) => `<svg width="${s}" height="${s}" viewBox="0 0 48 48" aria-label="TONTINE PRO"><rect width="48" height="48" rx="14" fill="#0b1b3a"/><g fill="none" stroke-width="4.2" stroke-linecap="round"><path d="M24 9a15 15 0 0 1 13 7.5" stroke="#10b981"/><path d="M37 31.5A15 15 0 0 1 24 39" stroke="#34d399"/><path d="M11 31.5A15 15 0 0 1 11 16.5" stroke="#6ee7b7"/></g><circle cx="24" cy="24" r="5" fill="#f5b942"/></svg>`;
+const METHOD = {especes:'Espèces', mobile_money:'Mobile Money', virement:'Virement', autre:'Autre'};
+const TITLES = {suivi:'Suivi des cotisations', comptes:'Les comptes', chat:'Communauté', membres:'Membres', plus:'Mon espace'};
+
+const S = {sb:null, user:null, ms:[], cur:0, members:[], priv:{}, rounds:[], entries:[], msgs:[], audit:[], tab:'suivi', roundId:null, filter:'all', q:'', loading:false, err:'', adminUntil:0, mode:'login', ann:false, ch:null, installEv:null};
+const configured = !SUPABASE_URL.startsWith('COLLE_') && !SUPABASE_ANON_KEY.startsWith('COLLE_');
+
+function toast(m, bad) { const t = document.createElement('div'); t.className = 'toast' + (bad ? ' bad' : ''); t.textContent = m; $('#toasts').appendChild(t); setTimeout(() => t.remove(), bad ? 4600 : 2800); }
+function theme(t) { document.documentElement.dataset.theme = t; localStorage.setItem('tp_theme', t); }
+theme(localStorage.getItem('tp_theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+function modal(html) { closeModal(); const o = document.createElement('div'); o.id = 'ov'; o.className = 'ov'; o.innerHTML = `<div class="sheet" role="dialog" aria-modal="true"><button class="x" onclick="closeModal()" aria-label="Fermer">${ic('x', 18)}</button>${html}</div>`; o.addEventListener('click', e => { if (e.target === o) closeModal(); }); document.body.appendChild(o); }
+function closeModal() { const o = $('#ov'); if (o) o.remove(); }
+function ask({title, text = '', ok = 'Confirmer', danger = false, input = null}) {
+  return new Promise(res => {
+    const o = document.createElement('div'); o.className = 'ov center'; o.id = 'ask';
+    o.innerHTML = `<div class="dlg" role="alertdialog" aria-modal="true"><h3>${esc(title)}</h3><p>${esc(text)}</p>${input ? `<textarea id="askIn" placeholder="${esc(input)}"></textarea>` : ''}<div class="bt"><button class="btn ghost" id="askNo">Annuler</button><button class="btn ${danger ? 'danger' : 'pri'}" id="askOk">${esc(ok)}</button></div></div>`;
+    document.body.appendChild(o);
+    const done = v => { o.remove(); res(v); };
+    o.querySelector('#askNo').onclick = () => done(null);
+    o.querySelector('#askOk').onclick = () => { if (input) { const v = o.querySelector('#askIn').value.trim(); if (v.length < 3) { o.querySelector('#askIn').classList.add('bad'); return; } done(v); } else done(true); };
+    o.addEventListener('click', e => { if (e.target === o) done(null); });
+  });
+}
+
+// ---------- Installation (icône de l'application) ----------
+function iconPng(s) {
+  try {
+    const c = document.createElement('canvas'); c.width = c.height = s; const x = c.getContext('2d'), k = s / 48;
+    x.fillStyle = '#0b1b3a'; x.beginPath(); x.roundRect ? x.roundRect(0, 0, s, s, 14 * k) : x.rect(0, 0, s, s); x.fill();
+    x.lineWidth = 4.2 * k; x.lineCap = 'round';
+    [[-90, -30, '#10b981'], [30, 90, '#34d399'], [150, 210, '#6ee7b7']].forEach(([a, b, col]) => { x.strokeStyle = col; x.beginPath(); x.arc(24 * k, 24 * k, 15 * k, a * Math.PI / 180, b * Math.PI / 180); x.stroke(); });
+    x.fillStyle = '#f5b942'; x.beginPath(); x.arc(24 * k, 24 * k, 5 * k, 0, 7); x.fill(); return c.toDataURL('image/png');
+  } catch (e) { return null; }
+}
+(function () {
+  const f = $('#fav'); f.href = 'data:image/svg+xml,' + encodeURIComponent(logo(64));
+  const p192 = iconPng(192), p512 = iconPng(512); if (!p192) return;
+  const a = document.createElement('link'); a.rel = 'apple-touch-icon'; a.href = iconPng(180); document.head.appendChild(a);
+  try {
+    const man = {name:'TONTINE PRO', short_name:'Tontine Pro', start_url:location.href.split('#')[0], display:'standalone', background_color:'#0b1b3a', theme_color:'#0b1b3a', icons:[{src:p192, sizes:'192x192', type:'image/png'}, {src:p512, sizes:'512x512', type:'image/png'}]};
+    const l = document.createElement('link'); l.rel = 'manifest'; l.href = URL.createObjectURL(new Blob([JSON.stringify(man)], {type:'application/manifest+json'})); document.head.appendChild(l);
+  } catch (e) {}
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); S.installEv = e; });
+})();
+
+// ---------- Accès rapide aux données ----------
+const T = () => S.ms[S.cur] && S.ms[S.cur].tontines;
+const ME = () => S.ms[S.cur];
+const tid = () => S.ms[S.cur].tontine_id;
+const isAdm = () => ME() && ME().role === 'admin';
+const unlocked = () => isAdm() && Date.now() < S.adminUntil;
+const mem = id => S.members.find(m => m.id === id);
+const mname = id => { const m = mem(id); return m ? m.full_name : 'Membre'; };
+const live = () => S.entries.filter(e => !e.voided_at);
+function curRound() { return S.rounds.find(r => r.id === S.roundId) || S.rounds.find(r => r.status === 'open') || S.rounds[0]; }
+function roundMembers(r) { const end = r.closed_at ? new Date(r.closed_at) : new Date(); return S.members.filter(m => new Date(m.created_at) <= end && (!m.removed_at || (r.closed_at && new Date(m.removed_at) > end) || paidIn(r, m.id) > 0)); }
+function paidIn(r, mid) { return live().filter(e => e.round_id === r.id && e.member_id === mid && e.kind === 'payment').reduce((a, e) => a + e.amount, 0); }
+function roundRows(r) { return roundMembers(r).map(m => { const paid = paidIn(r, m.id); return {m, paid, st: paid >= r.contribution ? 'ok' : paid > 0 ? 'part' : 'none'}; }); }
+function totals() { const l = live(), pay = l.filter(e => e.kind === 'payment'), out = l.filter(e => e.kind !== 'payment'); const inn = pay.reduce((a, e) => a + e.amount, 0), o = out.reduce((a, e) => a + e.amount, 0); return {inn, out: o, bal: inn - o, nIn: pay.length, nOut: out.length}; }
+
+async function loadAll() {
+  const id = tid(), sb = S.sb;
+  const [m, r, e, g, a, p] = await Promise.all([
+    sb.from('members').select('id,user_id,full_name,role,status,created_at,removed_at').eq('tontine_id', id).order('created_at'),
+    sb.from('rounds').select('id,number,beneficiary_id,contribution,due_date,status,opened_at,closed_at').eq('tontine_id', id).order('number', {ascending:false}),
+    sb.from('entries').select('id,round_id,member_id,kind,amount,method,note,created_by,created_at,voided_at,void_reason').eq('tontine_id', id).order('created_at', {ascending:false}).limit(3000),
+    sb.from('messages').select('id,member_id,kind,body,created_at,deleted_at').eq('tontine_id', id).order('created_at', {ascending:false}).limit(200),
+    sb.from('audit_log').select('id,action,summary,created_at').eq('tontine_id', id).order('id', {ascending:false}).limit(100),
+    sb.from('member_private').select('member_id,phone,invite_code').eq('tontine_id', id)
+  ]);
+  const er = m.error || r.error || e.error || g.error || a.error || p.error; if (er) throw er;
+  S.members = m.data || []; S.rounds = r.data || []; S.entries = e.data || []; S.msgs = g.data || []; S.audit = a.data || [];
+  S.priv = {}; (p.data || []).forEach(x => S.priv[x.member_id] = x);
+}
+async function boot() {
+  const {data:{session}} = await S.sb.auth.getSession();
+  if (!session) { S.user = null; return render(); }
+  S.user = session.user; S.loading = true; S.err = ''; render();
+  try {
+    const r = await S.sb.from('members').select('id,tontine_id,role,status,full_name,tontines(id,name,contribution,period)').eq('user_id', S.user.id).eq('status', 'active');
+    if (r.error) throw r.error;
+    S.ms = r.data || []; S.cur = Math.min(S.cur, Math.max(0, S.ms.length - 1));
+    if (S.ms.length) {
+      await loadAll(); subscribe();
+      if (isAdm()) { const st = await S.sb.rpc('admin_status', {p_tontine: tid()}); S.adminUntil = st.data ? Date.parse(st.data) : 0; }
+    }
+  } catch (e) { S.err = "Impossible de charger les données. Vérifie ta connexion puis réessaie."; console.error(e); }
+  S.loading = false; render();
+}
+let _rt;
+function softReload() { clearTimeout(_rt); _rt = setTimeout(async () => { try { if (S.ms.length) { await loadAll(); render(); } } catch (e) {} }, 350); }
+function subscribe() {
+  try {
+    if (S.ch) { S.sb.removeChannel(S.ch); S.ch = null; }
+    let ch = S.sb.channel('tp-' + tid());
+    ['entries', 'messages', 'members', 'rounds', 'audit_log'].forEach(t => { ch = ch.on('postgres_changes', {event:'*', schema:'public', table:t, filter:'tontine_id=eq.' + tid()}, softReload); });
+    ch.subscribe(); S.ch = ch;
+  } catch (e) { console.error(e); }
+}
+async function refresh(quiet) { try { await loadAll(); if (!quiet) toast('À jour'); } catch (e) { toast('Actualisation impossible', true); } render(); }
+function go(t) { S.tab = t; if (t === 'chat') localStorage.setItem('tp_seen_' + tid(), String(Date.now())); render(); scrollTo(0, 0); }
+async function switchT(i) { S.cur = +i; S.loading = true; render(); try { await loadAll(); subscribe(); S.adminUntil = 0; if (isAdm()) { const st = await S.sb.rpc('admin_status', {p_tontine: tid()}); S.adminUntil = st.data ? Date.parse(st.data) : 0; } } catch (e) { S.err = 'Erreur de chargement.'; } S.loading = false; render(); }
+
+// ---------- Mode administrateur ----------
+function openUnlock() {
+  modal(`<h3>Code administrateur</h3><p class="muted" style="margin-bottom:16px">Saisis ton code pour ajouter ou retirer des personnes et des montants. Le mode se verrouille seul après 15 minutes d’inactivité.</p>
+  <input id="ac" class="code" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="•••••"><div class="err" id="ac_e"></div>
+  <button class="btn pri block" id="ac_go" onclick="doUnlock()">${ic('unlock', 18)} Déverrouiller</button>`);
+  setTimeout(() => { const i = $('#ac'); if (i) i.focus(); }, 50);
+}
+async function doUnlock() {
+  const c = $('#ac').value.trim(), e = $('#ac_e'), b = $('#ac_go');
+  if (!/^\d{5,8}$/.test(c)) { e.textContent = 'Le code contient 5 à 8 chiffres.'; return; }
+  b.disabled = true; e.textContent = '';
+  const {data, error} = await S.sb.rpc('unlock_admin', {p_tontine: tid(), p_code: c});
+  if (error || !data) { e.textContent = error ? error.message : 'Erreur'; b.disabled = false; return; }
+  if (!data.ok) { e.textContent = data.error; b.disabled = false; $('#ac').value = ''; return; }
+  S.adminUntil = Date.parse(data.expires_at); closeModal(); toast('Mode administrateur activé'); await refresh(true);
+}
+async function doLock() { await S.sb.rpc('lock_admin', {p_tontine: tid()}); S.adminUntil = 0; toast('Mode administrateur verrouillé'); render(); }
+async function adm(name, args) {
+  const {data, error} = await S.sb.rpc(name, args);
+  if (error) { if (/verrouillé/i.test(error.message)) { S.adminUntil = 0; render(); openUnlock(); } return {error}; }
+  S.adminUntil = Date.now() + 15 * 60000; return {data};
+}
+setInterval(() => {
+  if (!S.user || !isAdm()) return;
+  if (S.adminUntil && Date.now() >= S.adminUntil) { S.adminUntil = 0; render(); return; }
+  const el = $('#admT'); if (el && S.adminUntil) { const s = Math.max(0, Math.round((S.adminUntil - Date.now()) / 1000)); el.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+}, 1000);
+setInterval(() => { if (S.user && S.ms.length && !document.hidden) softReload(); }, 45000);
+
+// ---------- Actions ----------
+function openPay(rid, mid) {
+  const r = S.rounds.find(x => x.id === rid), paid = paidIn(r, mid), left = Math.max(0, r.contribution - paid);
+  modal(`<h3>Enregistrer un paiement</h3><div style="display:flex;align-items:center;gap:10px;margin:10px 0 14px">${avatar(mname(mid), 38)}<div><b>${esc(mname(mid))}</b><div class="muted" style="font-size:12.5px">Tour n° ${r.number} · déjà versé ${fcfa(paid)} sur ${fcfa(r.contribution)}</div></div></div>
+  <label for="p_a">Montant versé (FCFA)</label><input id="p_a" type="number" inputmode="numeric" min="1" value="${left || r.contribution}" oninput="payPrev('${rid}','${mid}')">
+  <div class="note" id="p_prev"></div>
+  <label for="p_m">Mode de paiement</label><select id="p_m"><option value="especes">Espèces</option><option value="mobile_money">Mobile Money</option><option value="virement">Virement</option><option value="autre">Autre</option></select>
+  <label for="p_n">Note (facultatif)</label><input id="p_n" maxlength="80" autocomplete="off"><div class="err" id="p_e"></div>
+  <button class="btn pri block" id="p_go" onclick="doPay('${rid}','${mid}')">Enregistrer le paiement</button>`); payPrev(rid, mid);
+}
+function payPrev(rid, mid) {
+  const r = S.rounds.find(x => x.id === rid), a = Math.round(Number($('#p_a').value)) || 0, tot = paidIn(r, mid) + a, ok = tot >= r.contribution;
+  $('#p_prev').innerHTML = `<span style="font-weight:800;color:${ok ? 'var(--accent2)' : 'var(--text)'}">Après ce paiement : ${fcfa(tot)} / ${fcfa(r.contribution)} — ${ok ? '✓ Validé' : 'reste ' + fcfa(r.contribution - tot)}</span>`;
+}
+async function doPay(rid, mid) {
+  const a = Math.round(Number($('#p_a').value)), e = $('#p_e'), b = $('#p_go');
+  if (!(a > 0)) { e.textContent = 'Montant invalide.'; return; }
+  b.disabled = true; e.textContent = '';
+  const {data, error} = await adm('record_payment', {p_round: rid, p_member: mid, p_amount: a, p_method: $('#p_m').value, p_note: $('#p_n').value || null});
+  if (error) { e.textContent = error.message; b.disabled = false; return; }
+  closeModal(); toast(data.validated ? '✓ Validé : ' + mname(mid) : 'Paiement enregistré'); await refresh(true);
+}
+function openAddMember() {
+  modal(`<h3>Ajouter une personne</h3><p class="muted" style="margin-bottom:14px">Elle recevra un code d’invitation pour créer son accès.</p>
+  <label for="a_n">Nom complet</label><input id="a_n" autocomplete="off"><label for="a_p">Téléphone</label><input id="a_p" type="tel" inputmode="tel" autocomplete="off"><div class="hint">L’indicatif +225 est ajouté automatiquement.</div>
+  <div class="err" id="a_e"></div><button class="btn pri block" id="a_go" onclick="doAdd()">Ajouter</button>`);
+}
+async function doAdd() {
+  const n = $('#a_n').value.trim(), d = normPhone($('#a_p').value), e = $('#a_e'), b = $('#a_go');
+  if (n.length < 2) { e.textContent = 'Saisis le nom complet.'; return; }
+  if (d.length < 11) { e.textContent = 'Numéro de téléphone incomplet.'; return; }
+  b.disabled = true; e.textContent = '';
+  const {data, error} = await adm('add_member', {p_tontine: tid(), p_name: n, p_phone: '+' + d});
+  if (error) { e.textContent = error.message; b.disabled = false; return; }
+  await refresh(true); showInvite(n, '+' + d, data.invite_code);
+}
+function inviteMsg(n, phone, code) { return `Bonjour ${n} 👋\nTu es invité(e) à rejoindre « ${T().name} » sur TONTINE PRO.\n\n1) Ouvre : ${location.origin}${location.pathname}\n2) Touche « Rejoindre »\n3) Code d’invitation : ${code}\n4) Ton numéro : ${phone}\n\nTu choisis ensuite ton propre code PIN.`; }
+function showInvite(n, phone, code) {
+  S.inv = {n, phone, code};
+  modal(`<h3>Invitation prête</h3><p class="muted">Envoie-la à ${esc(n)}. Le code ne fonctionne qu’une seule fois.</p>
+  <div class="card" style="margin:14px 0;text-align:center"><div class="muted" style="font-size:12px">Code d’invitation</div><div class="code" style="font-size:30px;margin-top:4px">${esc(code)}</div></div>
+  <button class="btn pri block" onclick="sendInvite()">${ic('share', 18)} Envoyer par WhatsApp</button>`);
+}
+function showInviteFor(mid) { const p = S.priv[mid]; if (p && p.invite_code) showInvite(mname(mid), p.phone, p.invite_code); }
+function sendInvite() { const i = S.inv; window.open('https://wa.me/' + i.phone.replace(/\D/g, '') + '?text=' + encodeURIComponent(inviteMsg(i.n, i.phone, i.code)), '_blank'); }
+async function doRemove(mid) {
+  const r = await ask({title:'Retirer ' + mname(mid) + ' ?', text:'La personne perd l’accès à la tontine. Son historique de paiements est conservé. Indique le motif.', ok:'Retirer', danger:true, input:'Motif du retrait'});
+  if (!r) return;
+  const {error} = await adm('remove_member', {p_member: mid, p_reason: r});
+  if (error) { toast(error.message, true); return; }
+  toast('Personne retirée'); await refresh(true);
+}
+async function doVoid(eid) {
+  const r = await ask({title:'Annuler cette opération ?', text:'Elle restera visible dans l’historique, barrée, avec ton motif. Le solde sera recalculé.', ok:'Annuler l’opération', danger:true, input:'Motif de l’annulation'});
+  if (!r) return;
+  const {error} = await adm('void_entry', {p_entry: eid, p_reason: r});
+  if (error) { toast(error.message, true); return; }
+  toast('Opération annulée'); await refresh(true);
+}
+function openExpense() {
+  modal(`<h3>Ajouter une dépense</h3><p class="muted" style="margin-bottom:14px">Argent sorti de la caisse (location, frais…).</p>
+  <label for="x_a">Montant (FCFA)</label><input id="x_a" type="number" inputmode="numeric" min="1"><label for="x_l">Motif</label><input id="x_l" maxlength="80" autocomplete="off">
+  <div class="err" id="x_e"></div><button class="btn pri block" id="x_go" onclick="doExpense()">Enregistrer la dépense</button>`);
+}
+async function doExpense() {
+  const a = Math.round(Number($('#x_a').value)), l = $('#x_l').value.trim(), e = $('#x_e'), b = $('#x_go');
+  if (!(a > 0)) { e.textContent = 'Montant invalide.'; return; } if (l.length < 2) { e.textContent = 'Indique le motif.'; return; }
+  b.disabled = true;
+  const {error} = await adm('record_expense', {p_tontine: tid(), p_kind: 'expense', p_amount: a, p_label: l});
+  if (error) { e.textContent = error.message; b.disabled = false; return; }
+  closeModal(); toast('Dépense enregistrée'); await refresh(true);
+}
+function openPayout() {
+  const r = curRound(); if (!r) return; const rows = roundRows(r), col = rows.reduce((a, x) => a + x.paid, 0);
+  const done = live().filter(e => e.kind === 'payout' && e.round_id === r.id).reduce((a, e) => a + e.amount, 0);
+  modal(`<h3>Verser au bénéficiaire</h3><p class="muted" style="margin-bottom:14px">Tour n° ${r.number} · collecté ${fcfa(col)} · déjà versé ${fcfa(done)}</p>
+  <label for="v_m">Bénéficiaire</label><select id="v_m">${S.members.filter(m => m.status === 'active').map(m => `<option value="${m.id}" ${m.id === r.beneficiary_id ? 'selected' : ''}>${esc(m.full_name)}</option>`).join('')}</select>
+  <label for="v_a">Montant (FCFA)</label><input id="v_a" type="number" inputmode="numeric" min="1" value="${Math.max(0, col - done)}">
+  <div class="err" id="v_e"></div><button class="btn pri block" id="v_go" onclick="doPayout('${r.id}')">Enregistrer le versement</button>`);
+}
+async function doPayout(rid) {
+  const a = Math.round(Number($('#v_a').value)), e = $('#v_e'), b = $('#v_go'); if (!(a > 0)) { e.textContent = 'Montant invalide.'; return; }
+  b.disabled = true;
+  const {error} = await adm('record_expense', {p_tontine: tid(), p_kind: 'payout', p_amount: a, p_label: 'Versement du tour', p_round: rid, p_member: $('#v_m').value});
+  if (error) { e.textContent = error.message; b.disabled = false; return; }
+  closeModal(); toast('Versement enregistré'); await refresh(true);
+}
+function openNewRound() {
+  const t = T(), d = new Date(), due = t.period === 'weekly' ? new Date(d.getTime() + 6 * 864e5) : new Date(d.getFullYear(), d.getMonth() + 1, 0), cur = S.rounds.find(r => r.status === 'open');
+  modal(`<h3>Ouvrir un nouveau tour</h3>${cur ? `<div class="note" style="margin:12px 0">${ic('clock', 18)}<span>Le tour n° ${cur.number} sera clôturé.</span></div>` : '<div style="height:12px"></div>'}
+  <label for="n_b">Bénéficiaire de ce tour</label><select id="n_b"><option value="">À définir plus tard</option>${S.members.filter(m => m.status === 'active').map(m => `<option value="${m.id}">${esc(m.full_name)}</option>`).join('')}</select>
+  <label for="n_d">Date limite</label><input id="n_d" type="date" value="${iso(due)}"><div class="err" id="n_e"></div><button class="btn pri block" id="n_go" onclick="doNewRound()">Ouvrir le tour</button>`);
+}
+async function doNewRound() {
+  const b = $('#n_go'); b.disabled = true;
+  const {error} = await adm('new_round', {p_tontine: tid(), p_beneficiary: $('#n_b').value || null, p_due: $('#n_d').value || null});
+  if (error) { $('#n_e').textContent = error.message; b.disabled = false; return; }
+  S.roundId = null; closeModal(); toast('Nouveau tour ouvert'); await refresh(true);
+}
+function openSettings() {
+  const t = T();
+  modal(`<h3>Réglages de la tontine</h3><div style="height:12px"></div><label for="s_n">Nom</label><input id="s_n" value="${esc(t.name)}"><label for="s_c">Cotisation par membre (FCFA)</label><input id="s_c" type="number" inputmode="numeric" value="${t.contribution}">
+  <label for="s_p">Périodicité</label><select id="s_p"><option value="monthly" ${t.period === 'monthly' ? 'selected' : ''}>Mensuelle</option><option value="weekly" ${t.period === 'weekly' ? 'selected' : ''}>Hebdomadaire</option></select>
+  <div class="hint">Le nouveau montant s’applique aux prochains tours.</div><div class="err" id="s_e"></div><button class="btn pri block" id="s_go" onclick="doSettings()">Enregistrer</button>`);
+}
+async function doSettings() {
+  const b = $('#s_go'); b.disabled = true;
+  const {error} = await adm('update_settings', {p_tontine: tid(), p_name: $('#s_n').value, p_contribution: Math.round(Number($('#s_c').value)), p_period: $('#s_p').value});
+  if (error) { $('#s_e').textContent = error.message; b.disabled = false; return; }
+  closeModal(); toast('Réglages enregistrés'); await boot();
+}
+function openCode() {
+  modal(`<h3>Changer le code administrateur</h3><div style="height:12px"></div><label for="c_o">Code actuel</label><input id="c_o" class="code" type="password" inputmode="numeric" maxlength="8"><label for="c_n">Nouveau code (5 à 8 chiffres)</label><input id="c_n" class="code" type="password" inputmode="numeric" maxlength="8">
+  <div class="err" id="c_e"></div><button class="btn pri block" id="c_go" onclick="doCode()">Enregistrer le nouveau code</button>`);
+}
+async function doCode() {
+  const o = $('#c_o').value, n = $('#c_n').value, e = $('#c_e'), b = $('#c_go');
+  if (!/^\d{5,8}$/.test(n)) { e.textContent = 'Le nouveau code contient 5 à 8 chiffres.'; return; }
+  b.disabled = true; const {data, error} = await S.sb.rpc('change_admin_code', {p_tontine: tid(), p_old: o, p_new: n});
+  if (error || !data || !data.ok) { e.textContent = error ? error.message : data.error; b.disabled = false; return; }
+  closeModal(); toast('Code modifié');
+}
+function openHist(mid) {
+  const m = mem(mid), l = S.entries.filter(e => e.member_id === mid && e.kind !== 'expense');
+  modal(`<h3>${esc(m ? m.full_name : 'Membre')}</h3><p class="muted" style="margin-bottom:10px">Historique des opérations</p>${l.length ? l.map(ledgerItem).join('') : `<div class="empty">${ic('inbox', 30)}Aucune opération.</div>`}`);
+}
+async function sendMsg() {
+  const i = $('#msgIn'), v = i.value.trim(); if (!v) return; i.value = '';
+  const {error} = S.ann && unlocked() ? await adm('post_announcement', {p_tontine: tid(), p_body: v}) : await S.sb.rpc('send_message', {p_tontine: tid(), p_body: v});
+  if (error) { toast(error.message, true); i.value = v; return; }
+  await refresh(true);
+}
+async function delMsg(id) {
+  if (!await ask({title:'Supprimer ce message ?', ok:'Supprimer', danger:true})) return;
+  const m = S.msgs.find(x => x.id === id), mine = m && m.member_id === ME().id;
+  const {error} = mine ? await S.sb.rpc('delete_message', {p_message: id}) : await adm('delete_message', {p_message: id});
+  if (error) { toast(error.message, true); return; }
+  await refresh(true);
+}
+
+// ---------- Connexion / création ----------
+function normPhone(raw) { const s = String(raw).trim(); let d = s.replace(/\D/g, ''); if (s.startsWith('+')) return d; if (d.startsWith('00')) d = d.slice(2); if (d.startsWith('0') && d.length === 10) return '225' + d; return d.startsWith('225') ? d : '225' + d; }
+const mailOf = d => d + '@phone.tontinepro.app';
+function togglePin(id) { const i = $('#' + id); i.type = i.type === 'password' ? 'text' : 'password'; i.nextElementSibling.innerHTML = ic(i.type === 'password' ? 'eye' : 'eyeoff'); }
+const pinField = (id, label) => `<label for="${id}">${label}</label><div class="pw"><input id="${id}" type="password" inputmode="numeric" maxlength="6" autocomplete="${id === 'pin' ? 'current-password' : 'new-password'}"><button type="button" class="eye" onclick="togglePin('${id}')" aria-label="Afficher ou masquer">${ic('eye')}</button></div>`;
+function setMode(m) { S.mode = m; render(); }
+async function login(ev) {
+  if (ev) ev.preventDefault();
+  const d = normPhone($('#ph').value), pin = $('#pin').value, e = $('#err'), b = $('#go');
+  if (d.length < 11) { e.textContent = 'Saisis ton numéro de téléphone.'; return; }
+  if (!/^\d{6}$/.test(pin)) { e.textContent = 'Le code PIN contient 6 chiffres.'; return; }
+  b.disabled = true; b.textContent = 'Connexion…'; e.textContent = '';
+  const {error} = await S.sb.auth.signInWithPassword({email: mailOf(d), password: pin});
+  if (error) { e.textContent = /fetch|network/i.test(error.message) ? 'Connexion impossible. Vérifie ton réseau.' : 'Numéro ou code PIN incorrect.'; b.disabled = false; b.textContent = 'Se connecter'; return; }
+  S.tab = 'suivi'; boot();
+}
+async function ensureSession(d, pin, e) {
+  if (S.user) return true;
+  if (!/^\d{6}$/.test(pin)) { e.textContent = 'Le code PIN contient 6 chiffres.'; return false; }
+  if (/^(\d)\1{5}$/.test(pin) || ['123456', '654321'].includes(pin)) { e.textContent = 'Ce code PIN est trop facile à deviner.'; return false; }
+  let {data, error} = await S.sb.auth.signUp({email: mailOf(d), password: pin});
+  if (error) {
+    if (/registered|exists/i.test(error.message)) { const r = await S.sb.auth.signInWithPassword({email: mailOf(d), password: pin}); if (r.error) { e.textContent = 'Ce numéro a déjà un compte avec un autre code PIN. Utilise « Connexion ».'; return false; } return true; }
+    e.textContent = /fetch|network/i.test(error.message) ? 'Connexion impossible. Vérifie ton réseau.' : 'Inscription impossible : ' + error.message; return false;
+  }
+  if (!data.session) { e.textContent = 'Inscription indisponible pour le moment (confirmation e-mail activée sur le serveur).'; return false; }
+  S.user = data.session.user; return true;
+}
+async function doJoin() {
+  const code = $('#jc').value.trim().toUpperCase(), d = normPhone($('#jp').value), pin = S.user ? '' : $('#jn').value, pin2 = S.user ? '' : $('#jn2').value, e = $('#err'), b = $('#go');
+  if (code.length < 6) { e.textContent = 'Saisis le code d’invitation reçu.'; return; }
+  if (d.length < 11) { e.textContent = 'Saisis ton numéro de téléphone.'; return; }
+  if (!S.user && pin !== pin2) { e.textContent = 'Les deux codes PIN ne correspondent pas.'; return; }
+  b.disabled = true; b.textContent = 'Un instant…'; e.textContent = '';
+  if (!await ensureSession(d, pin, e)) { b.disabled = false; b.textContent = 'Rejoindre ma tontine'; return; }
+  const {data, error} = await S.sb.rpc('claim_invite', {p_code: code, p_phone: '+' + d});
+  if (error || !data || !data.ok) { e.textContent = error ? error.message : data.error; b.disabled = false; b.textContent = 'Rejoindre ma tontine'; return; }
+  toast('Bienvenue !'); S.tab = 'suivi'; boot();
+}
+async function doCreate() {
+  const v = id => $('#' + id).value.trim(), e = $('#err'), b = $('#go'), d = normPhone(v('cp')), pin = S.user ? '' : $('#cn').value, pin2 = S.user ? '' : $('#cn2').value, amt = Math.round(Number(v('ca'))), code = v('cc');
+  if (v('ct').length < 2) { e.textContent = 'Donne un nom à ta tontine.'; return; }
+  if (!(amt > 0)) { e.textContent = 'Indique le montant de la cotisation.'; return; }
+  if (v('cu').length < 2) { e.textContent = 'Saisis ton nom.'; return; }
+  if (d.length < 11) { e.textContent = 'Saisis ton numéro de téléphone.'; return; }
+  if (!S.user && pin !== pin2) { e.textContent = 'Les deux codes PIN ne correspondent pas.'; return; }
+  if (!/^\d{5,8}$/.test(code)) { e.textContent = 'Le code administrateur contient 5 à 8 chiffres.'; return; }
+  b.disabled = true; b.textContent = 'Création…'; e.textContent = '';
+  if (!await ensureSession(d, pin, e)) { b.disabled = false; b.textContent = 'Créer ma tontine'; return; }
+  const {error} = await S.sb.rpc('create_tontine', {p_name: v('ct'), p_contribution: amt, p_period: $('#cf').value, p_admin_name: v('cu'), p_phone: '+' + d, p_code: code});
+  if (error) { e.textContent = error.message; b.disabled = false; b.textContent = 'Créer ma tontine'; return; }
+  S.tab = 'suivi'; await boot(); toast('Tontine créée'); openUnlock();
+}
+async function logout() { if (await ask({title:'Se déconnecter ?', text:'Tu devras ressaisir ton numéro et ton code PIN.', ok:'Se déconnecter'})) { try { if (S.ch) S.sb.removeChannel(S.ch); } catch (e) {} await S.sb.auth.signOut(); S.user = null; S.ms = []; S.ch = null; S.adminUntil = 0; render(); } }
+
+function vAuth() {
+  const m = S.mode, orphan = !!S.user;
+  const tabs = orphan ? [['join', 'Rejoindre'], ['create', 'Créer ma tontine']] : [['login', 'Connexion'], ['join', 'Rejoindre'], ['create', 'Créer ma tontine']];
+  const mm = orphan && m === 'login' ? 'join' : m;
+  let form = '';
+  if (mm === 'login') form = `<form onsubmit="login(event)"><h2>Bon retour 👋</h2><p class="muted" style="margin:4px 0 18px">Connecte-toi avec ton numéro de téléphone.</p>
+    <label for="ph">Numéro de téléphone</label><input id="ph" type="tel" inputmode="tel" autocomplete="username"><div class="hint">L’indicatif +225 est ajouté automatiquement.</div>${pinField('pin', 'Code PIN')}
+    <div class="err" id="err" role="alert"></div><button class="btn pri block" id="go" type="submit">Se connecter</button><p class="muted" style="text-align:center;margin-top:16px;font-size:13px">PIN oublié ? Contacte l’administrateur de ta tontine.</p></form>`;
+  if (mm === 'join') form = `<div><h2>Rejoindre ma tontine</h2><p class="muted" style="margin:4px 0 18px">${orphan ? 'Saisis le code reçu de ton administrateur.' : 'Utilise le code reçu de ton administrateur et choisis ton code PIN.'}</p>
+    <label for="jc">Code d’invitation</label><input id="jc" class="code" autocapitalize="characters" autocomplete="off" maxlength="8"><label for="jp">Ton numéro de téléphone</label><input id="jp" type="tel" inputmode="tel" autocomplete="username">
+    ${orphan ? '' : pinField('jn', 'Choisis ton code PIN (6 chiffres)') + pinField('jn2', 'Confirme ton code PIN')}<div class="err" id="err" role="alert"></div><button class="btn pri block" id="go" onclick="doJoin()">Rejoindre ma tontine</button></div>`;
+  if (mm === 'create') form = `<div><h2>Créer ma tontine</h2><p class="muted" style="margin:4px 0 18px">Tu en seras l’administrateur. Les membres suivent tout en direct.</p>
+    <label for="ct">Nom de la tontine</label><input id="ct" autocomplete="off"><div class="btns2"><div><label for="ca">Cotisation (FCFA)</label><input id="ca" type="number" inputmode="numeric" min="1"></div><div><label for="cf">Périodicité</label><select id="cf"><option value="monthly">Mensuelle</option><option value="weekly">Hebdomadaire</option></select></div></div>
+    <label for="cu">Ton nom</label><input id="cu" autocomplete="name"><label for="cp">Ton numéro de téléphone</label><input id="cp" type="tel" inputmode="tel" autocomplete="username">
+    ${orphan ? '' : pinField('cn', 'Choisis ton code PIN (6 chiffres)') + pinField('cn2', 'Confirme ton code PIN')}
+    <label for="cc">Code administrateur (5 à 8 chiffres)</label><input id="cc" class="code" type="password" inputmode="numeric" maxlength="8" autocomplete="off"><div class="hint">Ce code protège l’ajout et le retrait de personnes et de montants. Garde-le secret : toi seul le connais.</div>
+    <div class="err" id="err" role="alert"></div><button class="btn pri block" id="go" onclick="doCreate()">Créer ma tontine</button></div>`;
+  return `<div class="lg"><aside class="lg-brand"><div class="in">${logo(58)}<h1>TONTINE PRO</h1><p class="tag">Votre tontine, claire et partagée en direct.</p>
+  <ul class="pts"><li>${ic('check', 18)}<span>Chaque membre voit qui a payé, en temps réel</span></li><li>${ic('check', 18)}<span>Chaque montant est calculé automatiquement</span></li><li>${ic('check', 18)}<span>Seul l’administrateur modifie, avec son code</span></li><li>${ic('check', 18)}<span>Rien ne disparaît : tout reste dans l’historique</span></li></ul></div></aside>
+  <section class="lg-form"><div class="lg-in"><div class="seg">${tabs.map(([k, l]) => `<button class="${mm === k ? 'on' : ''}" onclick="setMode('${k}')">${l}</button>`).join('')}</div>${form}${orphan ? `<button class="btn ghost block" style="margin-top:14px" onclick="S.sb.auth.signOut().then(()=>{S.user=null;render()})">Changer de compte</button>` : ''}</div></section></div>`;
+}
+
+// ---------- Vues ----------
+function mrow(x, r) {
+  const k = {ok:'grn', part:'org', none:'red'}[x.st], lbl = {ok:'✓ Validé', part:'Partiel', none:'Non payé'}[x.st], pct = Math.min(100, Math.round(x.paid / r.contribution * 100)), n = x.m.full_name, ben = r.beneficiary_id === x.m.id;
+  const add = unlocked() && r.status === 'open' && x.m.status === 'active' ? `<button class="mini" onclick="event.stopPropagation();openPay('${r.id}','${x.m.id}')" aria-label="Ajouter un paiement">${ic('plus', 18)}</button>` : '';
+  const sub = `<b>${fcfa(x.paid)}</b> / ${fcfa(r.contribution)}` + (x.st === 'part' ? ` · reste ${fcfa(r.contribution - x.paid)}` : x.paid > r.contribution ? ` · +${fcfa(x.paid - r.contribution)}` : '');
+  return `<div class="mrow c-${k}" onclick="openHist('${x.m.id}')"><div class="mr-top">${avatar(n)}<div class="t"><b>${esc(n)}${ben ? `<span class="gift">${ic('gift', 12)} Bénéficiaire</span>` : ''}${x.m.status === 'removed' ? ' <span class="badge">retiré</span>' : ''}</b><span>${sub}</span></div><span class="pill p-${k}">${lbl}</span>${add}</div><div class="bar" style="--c:var(--${k === 'grn' ? 'accent' : k === 'org' ? 'org' : 'red'})"><i style="width:${pct}%"></i></div></div>`;
+}
+function activityList(n) { return S.audit.filter(a => a.action !== 'admin.unlocked').slice(0, n).map(a => `<div class="item"><div class="ico nt">${ic(a.action.startsWith('payment') ? 'down' : a.action.startsWith('member') ? 'users' : a.action.startsWith('round') ? 'list' : 'clock', 18)}</div><div class="t"><b style="font-weight:600;font-size:13.5px">${esc(a.summary)}</b><span>${fdt(a.created_at)}</span></div></div>`).join(''); }
+function vSuivi() {
+  const r = curRound();
+  if (!r) return `<div class="card empty">${ic('list', 34)}Aucun tour pour le moment.${unlocked() ? `<br><br><button class="btn pri" onclick="openNewRound()">Ouvrir un tour</button>` : ''}</div>`;
+  const rows = roundRows(r), n = rows.length, ok = rows.filter(x => x.st === 'ok').length, pa = rows.filter(x => x.st === 'part').length, no = n - ok - pa;
+  const exp = n * r.contribution, col = rows.reduce((a, x) => a + x.paid, 0), pct = exp ? Math.min(100, Math.round(col / exp * 100)) : 0, ben = mem(r.beneficiary_id);
+  const today = new Date(); today.setHours(0, 0, 0, 0); const dl = r.due_date ? Math.ceil((new Date(r.due_date) - today) / 864e5) : null;
+  const due = r.status === 'closed' ? 'Tour clôturé' : dl === null ? '' : dl > 0 ? `Échéance dans ${dl} jour${dl > 1 ? 's' : ''} (${fdate(r.due_date)})` : dl === 0 ? 'Échéance aujourd’hui' : `Échéance dépassée de ${-dl} jour${dl < -1 ? 's' : ''}`;
+  const f = S.filter, order = {none:0, part:1, ok:2}, list = rows.filter(x => f === 'all' || x.st === f).sort((a, b) => order[a.st] - order[b.st] || a.m.full_name.localeCompare(b.m.full_name));
+  const sel = S.rounds.length > 1 ? `<select onchange="S.roundId=this.value;render()" style="margin:0 0 12px">${S.rounds.map(x => `<option value="${x.id}" ${x.id === r.id ? 'selected' : ''}>Tour n° ${x.number}${x.status === 'open' ? ' (en cours)' : ''}</option>`).join('')}</select>` : '';
+  const chips = [['all', 'Tous', n], ['ok', 'Validés', ok], ['part', 'Partiels', pa], ['none', 'Non payés', no]];
+  return `${sel}<div class="grid2"><div>
+   <div class="card hero"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div class="lbl">Tour n° ${r.number}${r.status === 'open' ? ' · en cours' : ' · clôturé'}</div>${unlocked() && r.status === 'open' ? `<button class="btn sm" style="min-height:34px;background:rgba(255,255,255,.16);color:#fff;border-color:transparent" onclick="openNewRound()">Nouveau tour</button>` : ''}</div>
+    <div class="big">${fcfa(col)}</div><div class="progress"><i style="width:${pct}%"></i></div><div style="font-size:12.5px;opacity:.85;display:flex;justify-content:space-between"><span>sur ${fcfa(exp)} attendus</span><b>${pct}%</b></div>
+    <div class="row3" style="margin-top:12px"><div><small>✓ Validés</small><b>${ok}</b></div><div><small>Partiels</small><b>${pa}</b></div><div><small>Non payés</small><b>${no}</b></div></div>
+    <div style="margin-top:12px;font-size:13px;opacity:.9">${ben ? `${ic('gift', 15)} Bénéficiaire : <b>${esc(ben.full_name)}</b>` : 'Bénéficiaire à définir'}${due ? ` · ${due}` : ''}</div></div>
+   <div class="chips">${chips.map(([k, l, c]) => `<button class="chip ${f === k ? 'on' : ''}" onclick="S.filter='${k}';render()">${l} (${c})</button>`).join('')}</div>
+   ${list.length ? list.map(x => mrow(x, r)).join('') : `<div class="card empty">${ic('check', 30)}Personne dans cette catégorie.</div>`}</div>
+   <div class="card"><h3>Dernières activités <small>en direct</small></h3>${S.audit.length ? activityList(8) : `<div class="empty">Rien pour l’instant.</div>`}</div></div>`;
+}
+function ledgerItem(e) {
+  const k = e.kind, bal = (window._bal || {})[e.id], title = k === 'payment' ? 'Paiement — ' + mname(e.member_id) : k === 'payout' ? 'Versement à ' + mname(e.member_id) : (e.note || 'Dépense');
+  const rn = S.rounds.find(r => r.id === e.round_id);
+  return `<div class="item ${e.voided_at ? 'void' : ''}"><div class="ico ${k === 'payment' ? 'in' : 'out'}">${ic(k === 'payment' ? 'down' : 'up', 18)}</div><div class="t"><b>${esc(title)}</b><span>${fdt(e.created_at)}${rn ? ' · Tour ' + rn.number : ''}${e.method ? ' · ' + (METHOD[e.method] || e.method) : ''}${k === 'payment' && e.note ? ' · ' + esc(e.note) : ''}${e.voided_at ? ' · ANNULÉ : ' + esc(e.void_reason) : ''}</span></div>
+  <div class="amt ${k === 'payment' ? 'em' : 'red'}">${k === 'payment' ? '+' : '−'}${fcfa(e.amount)}${bal !== undefined && !e.voided_at ? `<small>solde ${fcfa(bal)}</small>` : ''}</div>${unlocked() && !e.voided_at ? `<button class="mini" style="background:var(--surface2);color:var(--red)" onclick="doVoid('${e.id}')" aria-label="Annuler">${ic('x', 16)}</button>` : ''}</div>`;
+}
+function vComptes() {
+  const t = totals(), r = S.rounds.find(x => x.status === 'open'); window._bal = {}; let run = 0;
+  [...S.entries].reverse().forEach(e => { if (!e.voided_at) { run += e.kind === 'payment' ? e.amount : -e.amount; window._bal[e.id] = run; } });
+  const rr = r ? roundRows(r) : [], exp = rr.length * (r ? r.contribution : 0), col = rr.reduce((a, x) => a + x.paid, 0);
+  return `<div class="card hero"><div class="lbl">Solde en caisse</div><div class="big">${fcfa(t.bal)}</div><div class="row3"><div><small>Encaissé</small><b style="font-size:15px">${fcfa(t.inn)}</b></div><div><small>Sorti</small><b style="font-size:15px">${fcfa(t.out)}</b></div></div></div>
+  <div class="grid2"><div>
+   <div class="card calc"><h3>Le calcul <small>mis à jour en direct</small></h3><div><span>Cotisations encaissées (${t.nIn} paiement${t.nIn > 1 ? 's' : ''})</span><span class="em">+ ${fcfa(t.inn)}</span></div><div><span>Versements et dépenses (${t.nOut} opération${t.nOut > 1 ? 's' : ''})</span><span class="red">− ${fcfa(t.out)}</span></div><div><span>= Solde en caisse</span><span>${fcfa(t.bal)}</span></div></div>
+   ${r ? `<div class="card calc"><h3>Tour n° ${r.number} en cours</h3><div><span>Attendu (${rr.length} × ${fcfa(r.contribution)})</span><span>${fcfa(exp)}</span></div><div><span>Déjà encaissé</span><span class="em">− ${fcfa(col)}</span></div><div><span>= Reste à collecter</span><span class="${exp - col > 0 ? 'red' : 'em'}">${fcfa(Math.max(0, exp - col))}</span></div></div>` : ''}
+   <div class="card"><h3>Tous les tours</h3>${S.rounds.map(x => { const q = roundRows(x), e2 = q.length * x.contribution, c2 = q.reduce((a, y) => a + y.paid, 0), p = e2 ? Math.min(100, Math.round(c2 / e2 * 100)) : 0, b = mem(x.beneficiary_id); return `<button class="item" onclick="S.roundId='${x.id}';go('suivi')"><div class="av" style="--h:160;width:38px;height:38px;font-size:13px">${x.number}</div><div class="t"><b>Tour n° ${x.number}${b ? ' · ' + esc(b.full_name) : ''}</b><span>${fcfa(c2)} / ${fcfa(e2)} · ${p}%${x.status === 'open' ? ' · en cours' : ''}</span></div><span class="badge ${p >= 100 ? 'g' : 'o'}">${p >= 100 ? '✓ Complet' : p + '%'}</span></button>`; }).join('')}</div></div>
+   <div><div class="card"><h3>Historique des montants</h3>${unlocked() ? `<div class="btns2" style="margin-bottom:8px"><button class="btn sm" onclick="openPayout()">${ic('gift', 16)} Verser au bénéficiaire</button><button class="btn sm" onclick="openExpense()">${ic('plus', 16)} Dépense</button></div>` : ''}
+   ${S.entries.length ? S.entries.map(ledgerItem).join('') : `<div class="empty">${ic('inbox', 30)}Aucune opération.</div>`}</div></div></div>`;
+}
+function vChat() {
+  const meId = ME().id, seen = +localStorage.getItem('tp_seen_' + tid()) || 0; localStorage.setItem('tp_seen_' + tid(), String(Date.now()));
+  const list = [...S.msgs].filter(m => !m.deleted_at).reverse();
+  return `<div class="chat" id="chatbox">${list.length ? list.map(m => { const mine = m.member_id === meId, can = mine || unlocked(); if (m.kind === 'announcement') return `<div class="ann"><b>${ic('megaphone', 15)} Annonce de l’administrateur ${can ? `<button class="mini" style="width:26px;height:26px;margin-left:auto;background:var(--surface2);color:var(--muted)" onclick="delMsg('${m.id}')">${ic('x', 13)}</button>` : ''}</b>${esc(m.body)}<div class="muted" style="font-size:11px;margin-top:3px">${fdt(m.created_at)}</div></div>`;
+    return `<div class="bub ${mine ? 'me' : ''}"><span class="who">${esc(mname(m.member_id))}</span>${esc(m.body)}<small>${ftime(m.created_at)}</small>${can ? `<button class="x" onclick="delMsg('${m.id}')" aria-label="Supprimer">${ic('x', 12)}</button>` : ''}</div>`; }).join('') : `<div class="empty">${ic('chat', 34)}Aucun message. Lance la conversation !</div>`}</div>
+  <div class="composer">${unlocked() ? `<button class="chip ${S.ann ? 'on' : ''}" onclick="S.ann=!S.ann;render()" title="Annonce">${ic('megaphone', 16)}</button>` : ''}<input id="msgIn" placeholder="${S.ann && unlocked() ? 'Écris une annonce…' : 'Écris un message…'}" maxlength="1000" autocomplete="off" onkeydown="if(event.key==='Enter')sendMsg()"><button class="btn pri" onclick="sendMsg()" aria-label="Envoyer">${ic('send', 20)}</button></div>`;
+}
+function vMembres() {
+  const q = S.q.toLowerCase(), r = S.rounds.find(x => x.status === 'open'), act = S.members.filter(m => m.status === 'active' && (!q || m.full_name.toLowerCase().includes(q))), old = S.members.filter(m => m.status === 'removed');
+  const row = m => { const p = S.priv[m.id], st = r ? (paidIn(r, m.id) >= r.contribution ? 'grn' : paidIn(r, m.id) > 0 ? 'org' : 'red') : null, pend = !m.user_id;
+    return `<div class="item" onclick="openHist('${m.id}')" style="cursor:pointer">${avatar(m.full_name)}<div class="t"><b>${esc(m.full_name)} ${m.role === 'admin' ? '<span class="badge g">Admin</span>' : ''}${pend ? ' <span class="badge o">Invitation en attente</span>' : ''}</b><span>${unlocked() && p ? esc(fmtPhone(p.phone)) + (p.invite_code ? ' · code ' + esc(p.invite_code) : '') : 'Membre depuis le ' + fdate(m.created_at)}</span></div>
+    ${st ? `<span class="pill p-${st}" style="padding:5px 9px;font-size:11px">${st === 'grn' ? '✓' : st === 'org' ? '…' : '✗'}</span>` : ''}
+    ${unlocked() && pend && p && p.invite_code ? `<button class="mini" onclick="event.stopPropagation();showInviteFor('${m.id}')" aria-label="Renvoyer l’invitation">${ic('share', 17)}</button>` : ''}
+    ${unlocked() && m.role === 'member' ? `<button class="mini" style="background:var(--surface2);color:var(--red)" onclick="event.stopPropagation();doRemove('${m.id}')" aria-label="Retirer">${ic('trash', 17)}</button>` : ''}</div>`; };
+  return `${unlocked() ? `<button class="btn dark block" style="margin-bottom:12px" onclick="openAddMember()">${ic('plus', 18)} Ajouter une personne</button>` : isAdm() ? `<div class="note">${ic('lock', 18)}<span>Déverrouille le mode administrateur (cadenas en haut) pour ajouter ou retirer une personne.</span></div>` : ''}
+  <div class="search">${ic('search')}<input id="q" placeholder="Rechercher un membre" value="${esc(S.q)}" oninput="S.q=this.value;render()"></div>
+  <div class="card" style="padding-top:6px;padding-bottom:6px"><h3 style="margin-top:10px">${act.length} membre${act.length > 1 ? 's' : ''} <small>pastille = tour en cours</small></h3>${act.length ? act.map(row).join('') : '<div class="empty">Aucun membre trouvé.</div>'}</div>
+  ${old.length ? `<div class="grp">Anciens membres</div><div class="card" style="padding-top:6px;padding-bottom:6px">${old.map(m => `<div class="item void" onclick="openHist('${m.id}')" style="cursor:pointer">${avatar(m.full_name)}<div class="t"><b>${esc(m.full_name)}</b><span>Retiré le ${fdate(m.removed_at)}</span></div></div>`).join('')}</div>` : ''}`;
+}
+function vPlus() {
+  const t = T(), me = ME(), name = (S.members.find(m => m.id === me.id) || {}).full_name || me.full_name, dark = document.documentElement.dataset.theme === 'dark';
+  return `<div class="grid2"><div><div class="card" style="text-align:center">${avatar(name, 72)}<h2 style="font-size:20px;margin:10px 0 4px">${esc(name)}</h2><span class="badge ${isAdm() ? 'g' : ''}">${isAdm() ? 'Administrateur' : 'Membre'}</span></div>
+   ${S.ms.length > 1 ? `<div class="card"><label for="ts">Mes tontines</label><select id="ts" onchange="switchT(this.value)">${S.ms.map((m, i) => `<option value="${i}" ${i === S.cur ? 'selected' : ''}>${esc(m.tontines.name)}</option>`).join('')}</select></div>` : ''}
+   <div class="card calc"><h3>${esc(t.name)}</h3><div><span>Cotisation</span><span>${fcfa(t.contribution)}</span></div><div><span>Périodicité</span><span>${t.period === 'weekly' ? 'Hebdomadaire' : 'Mensuelle'}</span></div><div><span>Membres</span><span>${S.members.filter(m => m.status === 'active').length}</span></div></div></div>
+  <div>${isAdm() ? `<div class="card"><h3>Mode administrateur</h3>${unlocked() ? `<p class="muted" style="margin-bottom:10px">Actif — se verrouille après 15 min d’inactivité.</p><div class="btns2"><button class="btn sm" onclick="openSettings()">${ic('cog', 16)} Réglages</button><button class="btn sm" onclick="openCode()">${ic('lock', 16)} Changer le code</button></div><button class="btn block" style="margin-top:9px" onclick="doLock()">${ic('lock', 18)} Verrouiller maintenant</button>` : `<p class="muted" style="margin-bottom:10px">Verrouillé. Saisis ton code pour ajouter ou retirer des personnes et des montants.</p><button class="btn pri block" onclick="openUnlock()">${ic('unlock', 18)} Saisir le code</button>`}</div>` : ''}
+   <div class="card"><h3>Installer l’application</h3>${S.installEv ? `<button class="btn pri block" onclick="S.installEv.prompt()">${ic('download', 18)} Installer sur cet appareil</button>` : `<p class="muted" style="font-size:13.5px"><b>Android (Chrome) :</b> menu ⋮ → « Installer l’application ».<br><b>iPhone (Safari) :</b> bouton Partager → « Sur l’écran d’accueil ».</p>`}</div>
+   <div class="card" style="padding-top:4px;padding-bottom:4px"><button class="sw" onclick="theme(document.documentElement.dataset.theme==='dark'?'light':'dark');render()"><span style="display:flex;gap:10px;align-items:center">${ic('moon')} Mode sombre</span><i></i></button></div>
+   <button class="btn ghost block red" onclick="logout()">${ic('out', 18)} Se déconnecter</button></div></div>`;
+}
+const NAV = [['suivi', 'list', 'Suivi'], ['comptes', 'wallet', 'Comptes'], ['chat', 'chat', 'Communauté'], ['membres', 'users', 'Membres'], ['plus', 'user', 'Plus']];
+const VIEWS = {suivi:vSuivi, comptes:vComptes, chat:vChat, membres:vMembres, plus:vPlus};
+
+
+// ---------- Page d'installation (le SQL est dans ce fichier) ----------
+async function copySql() {
+  const t = ($('#sqlsrc') || {textContent: ''}).textContent.trim();
+  try { await navigator.clipboard.writeText(t); toast('SQL copié : colle-le dans Supabase'); }
+  catch (e) { const a = $('#sqlbox'); a.focus(); a.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (_) {} toast(ok ? 'SQL copié' : 'Appuie longuement dans la zone, puis « Tout sélectionner » et « Copier »', !ok); }
+}
+async function checkInstall() {
+  const o = $('#chk');
+  if (!configured) { o.innerHTML = '<span class="red">Les clés ne sont pas encore dans le fichier (étape 4).</span>'; return; }
+  o.textContent = 'Vérification…';
+  try {
+    const sb = S.sb || supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY), r = await sb.rpc('tp_ping'), m = r.error ? String(r.error.message || '') + ' ' + String(r.error.code || '') : '';
+    if (r.data === 'tontine-pro-v2') o.innerHTML = '<span class="okbox">✓ Connexion et base de données OK. Tu peux ouvrir l’application.</span>';
+    else if (/invalid api key|jwt|401/i.test(m)) o.innerHTML = '<span class="red">✗ Clé incorrecte : recopie la clé « anon public ».</span>';
+    else if (/PGRST202|schema cache|could not find|404|42883/i.test(m)) o.innerHTML = '<span class="red">✗ La base n’est pas installée : refais l’étape 3.</span>';
+    else o.innerHTML = '<span class="red">✗ Réponse inattendue : ' + esc(m.trim() || 'inconnue') + '</span>';
+  } catch (e) { o.innerHTML = '<span class="red">✗ Impossible de joindre Supabase : vérifie l’adresse (Project URL).</span>'; }
+}
+function vSetup() {
+  const sql = ($('#sqlsrc') || {textContent: ''}).textContent.trim();
+  const step = (n, t, body) => `<div class="card step"><div class="n">${n}</div><div style="flex:1;min-width:0"><h3>${t}</h3>${body}</div></div>`;
+  return `<div class="setup"><div style="display:flex;align-items:center;gap:12px;margin-bottom:18px">${logo(52)}<div><h1>Installation de TONTINE PRO</h1><div class="muted">À faire une seule fois, environ 10 minutes.</div></div></div>
+  ${configured ? `<div class="note">${ic('check', 18)}<span>Tes clés sont déjà dans le fichier. Passe directement à l’étape 5 pour vérifier.</span></div>` : ''}
+  ${step(1, 'Crée un projet Supabase', `<p>Va sur <b>supabase.com</b>, crée un compte gratuit, puis <b>New project</b>. Choisis un mot de passe et une région proche de tes membres. Utilise un projet neuf, réservé à TONTINE PRO.</p>`)}
+  ${step(2, 'Désactive la confirmation par e-mail', `<p>Dans Supabase : <b>Authentication → Providers → Email</b>, désactive <b>Confirm email</b>, puis enregistre. Les membres se connectent avec leur téléphone, pas avec un e-mail.</p>`)}
+  ${step(3, 'Installe la base de données', `<p>Dans Supabase : <b>SQL Editor → New query</b>. Touche le bouton ci-dessous, colle dans l’éditeur (appui long → Coller), puis touche <b>Run</b>. Le message « Success » confirme l’installation.</p><button class="btn pri block" onclick="copySql()">${ic('share', 18)} Copier le SQL</button><textarea id="sqlbox" class="sqlbox" readonly>${esc(sql)}</textarea>`)}
+  ${step(4, 'Colle tes deux clés dans ce fichier', `<p>Dans Supabase : <b>Project Settings → API</b>. Copie le <b>Project URL</b> et la clé <b>anon public</b>. Dans ton fichier <b>index.html</b> sur GitHub (icône crayon), remplace les deux lignes en haut du script :</p><div class="note" style="font-family:ui-monospace,Menlo,monospace;font-size:12px;word-break:break-all">const SUPABASE_URL = "https://xxxx.supabase.co";<br>const SUPABASE_ANON_KEY = "eyJ…";</div><p>⚠️ Jamais la clé <b>service_role</b>.</p>`)}
+  ${step(5, 'Vérifie', `<p>Après avoir enregistré le fichier sur GitHub (attends environ 1 minute) :</p><button class="btn block" onclick="checkInstall()">Vérifier l’installation</button><div id="chk" style="margin-top:12px;font-weight:700"></div>${configured ? `<button class="btn dark block" style="margin-top:10px" onclick="location.hash='';render()">Ouvrir l’application</button>` : ''}`)}
+  </div>`;
+}
+
+function render() {
+  const app = $('#app'), ae = document.activeElement, keep = ae && ae.id && ['msgIn', 'q'].includes(ae.id) ? {id:ae.id, v:ae.value, s:ae.selectionStart} : null;
+  if (!configured || location.hash === '#installation') { app.innerHTML = vSetup(); return; }
+  if (!S.user || (!S.ms.length && !S.loading && !S.err)) { document.title = 'TONTINE PRO'; app.innerHTML = vAuth(); return; }
+  if (S.loading) { app.innerHTML = `<div class="page"><div class="sk" style="height:24px;width:50%;margin-bottom:14px"></div><div class="sk" style="height:170px;margin-bottom:12px"></div><div class="sk" style="height:70px;margin-bottom:9px"></div><div class="sk" style="height:70px"></div></div>`; return; }
+  if (S.err) { app.innerHTML = `<div class="page"><div class="card"><div class="empty">${esc(S.err)}</div><button class="btn pri block" onclick="boot()">Réessayer</button><button class="btn ghost block" style="margin-top:8px" onclick="logout()">Se déconnecter</button></div></div>`; return; }
+  const t = T(), me = ME(), seen = +localStorage.getItem('tp_seen_' + tid()) || 0, unread = S.tab === 'chat' ? 0 : S.msgs.filter(m => !m.deleted_at && m.member_id !== me.id && new Date(m.created_at).getTime() > seen).length;
+  document.title = t.name + ' · TONTINE PRO';
+  const lock = isAdm() ? `<button class="ib ${unlocked() ? 'open' : 'gold'}" onclick="${unlocked() ? 'doLock()' : 'openUnlock()'}" aria-label="${unlocked() ? 'Verrouiller' : 'Déverrouiller le mode administrateur'}">${ic(unlocked() ? 'unlock' : 'lock', 19)}</button>` : '';
+  const du = unread ? `<span class="dot">${unread}</span>` : '';
+  app.innerHTML = `<div class="app"><aside class="side"><div class="brand">${logo(40)}<div><b>TONTINE PRO</b><small>${esc(t.name)}</small></div></div>
+   <nav>${NAV.map(([k, i, l]) => `<button class="${S.tab === k ? 'on' : ''}" onclick="go('${k}')">${ic(i)} ${l}${k === 'chat' ? du : ''}</button>`).join('')}</nav>
+   <div class="me">${avatar(me.full_name, 38)}<div class="t"><b>${esc(me.full_name)}</b><span>${isAdm() ? 'Administrateur' : 'Membre'}</span></div></div></aside>
+   <div class="content"><header class="top"><div class="only-m">${logo(36)}</div><div class="ttl"><b class="only-d">${TITLES[S.tab]}</b><b class="only-m">${esc(t.name)}</b><span class="only-m">${isAdm() ? 'Administrateur' : 'Membre'}</span></div>${lock}<button class="ib" onclick="refresh()" aria-label="Actualiser">${ic('refresh', 19)}</button></header>
+   ${unlocked() ? `<div class="admbar">${ic('unlock', 16)}<span>Mode administrateur actif · se verrouille dans <b id="admT">15:00</b></span><button onclick="doLock()">Verrouiller</button></div>` : ''}
+   <main class="page">${VIEWS[S.tab]()}</main></div>
+   <nav class="tabbar">${NAV.map(([k, i, l]) => `<button class="${S.tab === k ? 'on' : ''}" onclick="go('${k}')"><i>${ic(i, 20)}</i>${l}${k === 'chat' ? du : ''}</button>`).join('')}</nav></div>`;
+  if (keep) { const el = $('#' + keep.id); if (el) { el.value = keep.v; el.focus(); try { el.setSelectionRange(keep.s, keep.s); } catch (e) {} } }
+  if (S.tab === 'chat') { const c = $('#chatbox'); if (c && c.lastElementChild) c.lastElementChild.scrollIntoView({block:'end'}); }
+}
+
+window.addEventListener('hashchange', render);
+if (configured && typeof supabase === 'undefined') {
+  $('#app').innerHTML = '<div class="setup"><div class="card"><h3>Connexion impossible</h3><p>La bibliothèque Supabase n’a pas pu se charger. Vérifie ta connexion internet, puis recharge la page.</p></div></div>';
+} else if (configured) {
+  S.sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {auth:{persistSession:true, autoRefreshToken:true}});
+  S.sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') { S.user = null; render(); } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && S.user && S.ms.length) softReload(); });
+  boot();
+} else render();
+</script>
+</body>
+</html>
